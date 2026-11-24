@@ -2,16 +2,12 @@
 
 Este documento reúne os seis cenários da **SqueezeNet** no dataset HEp-2 e compara as métricas dos checkpoints exportados do Colab com os números da Tabela 3 do artigo *Preprocessing and Optimizer Impact on Image-Based Autoimmune Disease Diagnosis*.
 
-> **Nota de escopo:** este é o registro histórico dos checkpoints da SqueezeNet 1.1 descritos abaixo. As rodadas atuais da SqueezeNet 1.0, com 60 épocas e validação estratificada, estão em [descobertas_squeezenet_artigo.md](./descobertas_squeezenet_artigo.md) e [tabelas_apresentacao_squeezenet.md](./tabelas_apresentacao_squeezenet.md). As duas séries usam versões e protocolos diferentes e não devem ser misturadas.
-
 ## 1. Configuração e origem dos resultados
 
 O projeto instancia a **SqueezeNet 1.1** do TorchVision, treinada do zero para seis classes. O artigo reporta **SqueezeNet 1.0**; portanto, os valores publicados são referência contextual, não uma comparação da mesma arquitetura.
 
 
 Esses valores são a linha de base anterior à inclusão do `weight_decay=2e-4` e da validação estratificada. Os próximos treinamentos usam checkpoints com sufixos de LR, weight decay, fração de validação e seed; portanto, os resultados novos devem ser registrados separadamente.
-
-Uma auditoria encontrou a imagem `0.png` duplicada nos CSVs de treino e teste, com bytes idênticos. A cópia do treino agora é excluída; isso corrige uma pequena contaminação, mas não explica a diferença de vários pontos percentuais. A arquitetura padrão também foi alinhada à SqueezeNet 1.0 do artigo; os números desta tabela continuam sendo da versão 1.1.
 
 ## 2. Comparação geral: artigo vs. checkpoints do Colab
 
