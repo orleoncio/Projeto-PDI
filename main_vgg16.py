@@ -192,6 +192,12 @@ def main():
                 lr=args.lr,
                 weight_decay=args.weight_decay if optimizer_name == "sgd" else 0.0
             )
+            if optimizer_name == "sgd":
+                scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+                    optimizer,
+                    T_max=epochs,
+                    eta_min=1e-5
+                )
 
         # Treinamento com acompanhamento na validação (sem vazamento do conjunto de teste)
         model = train_model(
