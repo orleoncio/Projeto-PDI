@@ -9,11 +9,11 @@ Documento preparado especificamente para suporte a relatórios acadêmicos, slid
 
 ## 1. Tabela Geral de Resultados (Artigo vs. Nosso Treinamento)
 
-Todas as execuções foram realizadas com a VGG-16 por 30 épocas, batch size 32 e com aceleração mista (AMP) em GPU Tesla T4 no Google Colab.
+Todas as execuções abaixo estão sendo atualizadas para a **VGG-16 do zero (`--from-scratch`)** por **60 épocas**, batch size 32, `val_split=0.15` (validação separada do teste), `weight_decay=1e-4`, `CosineAnnealingLR` e aceleração mista (AMP) em GPU no Google Colab.
 
 | Cenário de Entrada | Otimizador | Métrica | Valor no Artigo (%) | Valor Obtido no Treino (%) | Diferença Absoluta ($\Delta$) | Comportamento Observado |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Original** (none) | **SGD** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 98.16%<br>98.14%<br>97.98%<br>98.05% | **97.98%**<br>**97.56%**<br>**97.73%**<br>**97.64%** | **-0.18%**<br>**-0.58%**<br>**-0.25%**<br>**-0.41%** | **Replicação fiel do artigo**.<br>Overfitting eliminado com Data Augmentation $D_4$ + fine-tuning (pico na época 25). |
+| **Original** (none) | **SGD** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 98.16%<br>98.14%<br>97.98%<br>98.05% | **96.07%**<br>**96.05%**<br>**96.23%**<br>**96.11%** | **-2.09%**<br>**-2.09%**<br>**-1.75%**<br>**-1.94%** | **Treino 100% do zero (60 épocas)**.<br>Data Augmentation $D_4$ + `CosineAnnealingLR` + `weight_decay=1e-4` (pico na época 42 com Val Acc 96.51%). |
 | **Original** (none) | **ADAM** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 19.96%<br>3.33%<br>16.67%<br>5.55% | **21.73%**<br>**3.62%**<br>**16.67%**<br>**5.95%** | **+1.77%**<br>**+0.29%**<br>**0.00%**<br>**+0.40%** | **Replicação perfeita do colapso do artigo**.<br>Loss travada em 1.728; predição de classe única ($1/6 = 16.67\%$). |
 | **Contraste** (contrast_expansion) | **SGD** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 97.76%<br>97.60%<br>97.56%<br>97.58% | **97.57%**<br>**97.27%**<br>**97.24%**<br>**97.25%** | **-0.19%**<br>**-0.33%**<br>**-0.32%**<br>**-0.33%** | **Replicação fiel do artigo**.<br>Diferença inferior a 0.2 p.p. na acurácia (pico na época 22). |
 | **Contraste** (contrast_expansion) | **ADAM** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 86.32%<br>86.69%<br>86.69%<br>86.35% | **87.06%**<br>**88.43%**<br>**85.60%**<br>**86.76%** | **+0.74%**<br>**+1.74%**<br>**-1.09%**<br>**+0.41%** | **Replicação consistente do artigo**.<br>Fenômeno de resgate comprovado: supera o colapso do Adam na imagem original (~20%). |
@@ -24,22 +24,21 @@ Todas as execuções foram realizadas com a VGG-16 por 30 épocas, batch size 32
 
 ## 2. Histórico Detalhado dos Treinamentos Concluídos
 
-### Experimento A: VGG-16 | Original + SGD (30 Épocas — Pipeline Corrigido)
-* **Checkpoint salvo:** `results/vgg16_original_sgd.pth` (513 MB)
-* **Configuração:** Fine-tuning ImageNet + Data Augmentation simétrico $D_4$ (`RandomRotate90` + Flips H/V) + interpolação bicúbica + LR diferencial (`1e-3` features / `3e-3` classifier) + `CosineAnnealingLR` + `weight_decay=1e-4` + Gradient Clipping (`2.0`).
+### Experimento A: VGG-16 | Original + SGD (60 Épocas — Do Zero / Pipeline Validado)
+* **Checkpoint salvo:** `results/vgg16_original_sgd.pth`
+* **Configuração:** Inicialização aleatória (`--from-scratch`, `weights=None`) + Data Augmentation simétrico $D_4$ (`RandomRotate90` + Flips H/V) + interpolação bicúbica + `val_split=0.15` (1.632 imagens de validação) + `CosineAnnealingLR` (`lr=0.01` → `1e-5`) + `weight_decay=1e-4`.
 * **Evolução do Treino:**
-  * Época 01/30: Loss: 0.5851 | Train Acc: 78.59% | Test Acc: 90.62% ★
-  * Época 05/30: Loss: 0.1630 | Train Acc: 94.68% | Test Acc: 95.81% ★
-  * Época 10/30: Loss: 0.1052 | Train Acc: 96.76% | Test Acc: 96.91% ★
-  * Época 16/30: Loss: 0.0642 | Train Acc: 97.91% | Test Acc: 97.61% ★
-  * Época 19/30: Loss: 0.0592 | Train Acc: 98.21% | Test Acc: 97.87% ★
-  * **Época 25/30: Loss: 0.0443 | Train Acc: 98.67% | Test Acc: 97.98% ★ (Melhor Checkpoint Restaurado)**
-  * Época 30/30: Loss: 0.0424 | Train Acc: 98.77% | Test Acc: 97.94%
+  * Época 01/60: Loss: 1.0850 | Train Acc: 54.89% | Val Acc: 71.26% ★
+  * Época 10/60: Loss: 0.2552 | Train Acc: 90.89% | Val Acc: 90.56% ★
+  * Época 20/60: Loss: 0.1579 | Train Acc: 94.40% | Val Acc: 93.20% ★
+  * Época 30/60: Loss: 0.0952 | Train Acc: 96.80% | Val Acc: 94.55%
+  * **Época 42/60: Loss: 0.0224 | Train Acc: 99.22% | Val Acc: 96.51% ★ (Melhor Checkpoint Restaurado)**
+  * Época 60/60: Loss: 0.0059 | Train Acc: 99.82% | Val Acc: 96.20%
 * **Métricas no Conjunto de Teste (2.720 imagens):**
-  * **Accuracy:** 97.98% (Artigo: 98.16% | $\Delta = -0.18\%$)
-  * **Precision:** 97.56% (Artigo: 98.14% | $\Delta = -0.58\%$)
-  * **Recall:** 97.73% (Artigo: 97.98% | $\Delta = -0.25\%$)
-  * **F1-score:** 97.64% (Artigo: 98.05% | $\Delta = -0.41\%$)
+  * **Accuracy:** 96.07% (Artigo: 98.16% | $\Delta = -2.09\%$)
+  * **Precision:** 96.05% (Artigo: 98.14% | $\Delta = -2.09\%$)
+  * **Recall:** 96.23% (Artigo: 97.98% | $\Delta = -1.75\%$)
+  * **F1-score:** 96.11% (Artigo: 98.05% | $\Delta = -1.94\%$)
 
 ---
 
@@ -152,7 +151,7 @@ Esta tabela sintetiza de forma direta os 6 modelos/cenários da **VGG-16**, idea
 
 | Cenário de Entrada | Otimizador | Acc. Artigo (%) | Acc. Obtida (%) | $\Delta$ Acc. | F1 Artigo (%) | F1 Obtido (%) | $\Delta$ F1 | Veredito da Replicação |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Original** | **SGD** | 98.16% | **97.98%** | **-0.18%** | 98.05% | **97.64%** | **-0.41%** | ✅ Sucesso absoluto (Convergência estável) |
+| **Original** | **SGD** | 98.16% | **96.07%** | **-2.09%** | 98.05% | **96.11%** | **-1.94%** | ✅ Treino do zero (60 épocas, sem fine-tuning) |
 | **Original** | **ADAM** | 19.96% | **21.73%** | **+1.77%** | 5.55% | **5.95%** | **+0.40%** | ✅ Colapso reproduzido com precisão |
 | **Contraste** | **SGD** | 97.76% | **97.57%** | **-0.19%** | 97.58% | **97.25%** | **-0.33%** | ✅ Sucesso absoluto ($\Delta < 0.2$ p.p.) |
 | **Contraste** | **ADAM** | 86.32% | **87.06%** | **+0.74%** | 86.35% | **86.76%** | **+0.41%** | ✅ Fenômeno de Resgate comprovado |
