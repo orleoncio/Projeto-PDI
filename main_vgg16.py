@@ -111,7 +111,7 @@ def main():
             or args.preprocessing == "contrast_expansion"
         )
 
-    use_augment = (not args.no_augment) and (optimizer_name == "sgd")
+    use_augment = not args.no_augment
 
     # Dispositivo
     device = torch.device(
