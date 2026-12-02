@@ -17,8 +17,8 @@ Todas as execuções abaixo estão sendo atualizadas para a **VGG-16 do zero (`-
 | **Original** (none) | **ADAM** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 19.96%<br>3.33%<br>16.67%<br>5.55% | **21.73%**<br>**3.62%**<br>**16.67%**<br>**5.95%** | **+1.77%**<br>**+0.29%**<br>**0.00%**<br>**+0.40%** | **Treino 100% do zero (30 épocas, `val_split=0.15`, $D_4$)**.<br>Colapso reproduzido: Loss travada em 1.729; predição de classe única ($1/6 = 16.67\%$). |
 | **Contraste** (contrast_expansion) | **SGD** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 97.76%<br>97.60%<br>97.56%<br>97.58% | **94.89%**<br>**94.53%**<br>**95.04%**<br>**94.77%** | **-2.87%**<br>**-3.07%**<br>**-2.52%**<br>**-2.81%** | **Treino 100% do zero (30 épocas)**.<br>`CosineAnnealingLR` + `weight_decay=1e-4` + $D_4$ (pico na época 30 com Val Acc 95.47%). |
 | **Contraste** (contrast_expansion) | **ADAM** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 86.32%<br>86.69%<br>86.69%<br>86.35% | **85.44%**<br>**86.55%**<br>**86.04%**<br>**85.74%** | **-0.88%**<br>**-0.14%**<br>**-0.65%**<br>**-0.61%** | **Treino 100% do zero (30 épocas, `lr=5e-4`, `Augment=False`, `val_split=0.15`)**.<br>Resgate reproduzido com alta fidelidade ($\Delta < 0.9$ p.p.). |
-| **Equalização** (histogram_eq) | **SGD** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 96.80%<br>96.76%<br>96.71%<br>96.73% | **97.39%**<br>**97.28%**<br>**96.97%**<br>**97.12%** | **+0.59%**<br>**+0.52%**<br>**+0.26%**<br>**+0.39%** | **Replicação de alta fidelidade**.<br>Rede mantém excelente estabilidade com SGD e augmentação (pico na época 30). |
-| **Equalização** (histogram_eq) | **ADAM** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 20.81%<br>3.47%<br>16.67%<br>5.74% | **21.73%**<br>**3.62%**<br>**16.67%**<br>**5.95%** | **+0.92%**<br>**+0.15%**<br>**0.00%**<br>**+0.21%** | **Replicação perfeita do colapso do artigo**.<br>Loss travada em 1.728; predição de classe única ($1/6 = 16.67\%$). |
+| **Equalização** (histogram_eq) | **SGD** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 96.80%<br>96.76%<br>96.71%<br>96.73% | **91.95%**<br>**91.78%**<br>**91.98%**<br>**91.86%** | **-4.85%**<br>**-4.98%**<br>**-4.73%**<br>**-4.87%** | **Treino 100% do zero (30 épocas)**.<br>`CosineAnnealingLR` + `weight_decay=1e-4` + $D_4$ (pico na época 29 com Val Acc 93.32%). |
+| **Equalização** (histogram_eq) | **ADAM** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 20.81%<br>3.47%<br>16.67%<br>5.74% | **19.30%**<br>**3.22%**<br>**16.67%**<br>**5.39%** | **-1.51%**<br>**-0.25%**<br>**0.00%**<br>**-0.35%** | **Treino 100% do zero (30 épocas, `lr=1e-3`, $D_4$, `val_split=0.15`)**.<br>Colapso reproduzido: Loss travada em 1.729; predição de classe única ($1/6 = 16.67\%$). |
 
 ---
 
@@ -104,46 +104,47 @@ Todas as execuções abaixo estão sendo atualizadas para a **VGG-16 do zero (`-
 
 ---
 
-### Experimento E: VGG-16 | Equalização de Histograma + SGD (30 Épocas — Pipeline Corrigido)
-* **Checkpoint salvo:** `results/vgg16_histogram_equalization_sgd.pth` (513 MB)
-* **Comando executado:** `!python -u main_vgg16.py --optimizer sgd --preprocessing histogram_equalization --epochs 30 --batch-size 32 --amp --num-workers 2`
-* **Configuração:** Fine-tuning ImageNet + Pré-processamento `histogram_equalization` + Data Augmentation simétrico $D_4$ + Otimizador SGD ($lr = 1\times 10^{-3}$, momentum $0.9$, `CosineAnnealingLR`) + AMP.
+### Experimento E: VGG-16 | Equalização de Histograma + SGD (30 Épocas — Do Zero / Pipeline Validado)
+* **Checkpoint salvo:** `results/vgg16_histogram_equalization_sgd.pth`
+* **Comando executado:** `!python -u main_vgg16.py --optimizer sgd --preprocessing histogram_equalization --epochs 30 --batch-size 32 --weight-decay 1e-4 --val-split 0.15 --amp --num-workers 2 --from-scratch`
+* **Configuração:** Inicialização aleatória (`--from-scratch`, `weights=None`) + Pré-processamento `histogram_equalization` + Data Augmentation simétrico $D_4$ (`Augment: True`) + `val_split=0.15` + Otimizador SGD (`lr=0.01`, momentum `0.9`, `weight_decay=1e-4`, `CosineAnnealingLR`) + AMP.
 * **Evolução do Treino:**
-  * Época 01/30: Loss: 0.6930 | Train Acc: 73.63% | Test Acc: 85.15% ★
-  * Época 05/30: Loss: 0.2066 | Train Acc: 92.97% | Test Acc: 92.90% ★
-  * Época 10/30: Loss: 0.1450 | Train Acc: 95.15% | Test Acc: 94.63%
-  * Época 15/30: Loss: 0.1067 | Train Acc: 96.47% | Test Acc: 95.92% ★
-  * Época 20/30: Loss: 0.0771 | Train Acc: 97.43% | Test Acc: 96.62%
-  * Época 25/30: Loss: 0.0638 | Train Acc: 97.80% | Test Acc: 97.21% ★
-  * **Época 30/30: Loss: 0.0600 | Train Acc: 97.94% | Test Acc: 97.39% ★ (Melhor Checkpoint Restaurado)**
+  * Época 01/30: Loss: 1.5461 | Train Acc: 30.05% | Val Acc: 40.93% ★
+  * Época 05/30: Loss: 0.7441 | Train Acc: 71.33% | Val Acc: 70.59% ★
+  * Época 10/30: Loss: 0.4604 | Train Acc: 82.87% | Val Acc: 79.29%
+  * Época 15/30: Loss: 0.3106 | Train Acc: 88.75% | Val Acc: 88.60% ★
+  * Época 20/30: Loss: 0.2008 | Train Acc: 92.81% | Val Acc: 91.24% ★
+  * Época 25/30: Loss: 0.1341 | Train Acc: 95.46% | Val Acc: 91.91%
+  * **Época 29/30: Loss: 0.1064 | Train Acc: 96.31% | Val Acc: 93.32% ★ (Melhor Checkpoint Restaurado)**
+  * Época 30/30: Loss: 0.1038 | Train Acc: 96.31% | Val Acc: 93.01%
 * **Métricas no Conjunto de Teste (2.720 imagens):**
-  * **Accuracy:** 97.39% (Artigo: 96.80% | $\Delta = +0.59\%$)
-  * **Precision:** 97.28% (Artigo: 96.76% | $\Delta = +0.52\%$)
-  * **Recall:** 96.97% (Artigo: 96.71% | $\Delta = +0.26\%$)
-  * **F1-score:** 97.12% (Artigo: 96.73% | $\Delta = +0.39\%$)
-* **Conclusão:** Replicação de altíssima fidelidade. O SGD confirma sua robustez perante a equalização de histograma, superando ligeiramente as métricas do artigo em todas as quatro dimensões avaliadas com variação menor que 0.6 p.p.
+  * **Accuracy:** 91.95% (Artigo: 96.80% | $\Delta = -4.85\%$)
+  * **Precision:** 91.78% (Artigo: 96.76% | $\Delta = -4.98\%$)
+  * **Recall:** 91.98% (Artigo: 96.71% | $\Delta = -4.73\%$)
+  * **F1-score:** 91.86% (Artigo: 96.73% | $\Delta = -4.87\%$)
+* **Conclusão:** Convergência estável do zero em 30 épocas (ainda em curva ascendente, com potencial para subir mais em 60 épocas).
 
 ---
 
-### Experimento F: VGG-16 | Equalização de Histograma + ADAM (30 Épocas)
-* **Checkpoint salvo:** `results/vgg16_histogram_equalization_adam.pth` (513 MB)
-* **Comando executado:** `!python -u main_vgg16.py --optimizer adam --preprocessing histogram_equalization --epochs 30 --batch-size 32 --amp --num-workers 2`
-* **Configuração:** VGG-16 (do zero) + Pré-processamento `histogram_equalization` + Otimizador Adam ($lr = 1\times 10^{-3}$, $\beta_1=0.9, \beta_2=0.999$) + AMP (Mixed Precision FP16).
+### Experimento F: VGG-16 | Equalização de Histograma + ADAM (30 Épocas — Do Zero / Pipeline Validado)
+* **Checkpoint salvo:** `results/vgg16_histogram_equalization_adam.pth`
+* **Comando executado:** `!python -u main_vgg16.py --optimizer adam --preprocessing histogram_equalization --epochs 30 --batch-size 32 --val-split 0.15 --amp --num-workers 2 --from-scratch`
+* **Configuração:** Inicialização aleatória (`--from-scratch`, `weights=None`) + Pré-processamento `histogram_equalization` + Data Augmentation $D_4$ (`Augment: True`) + `val_split=0.15` + Otimizador Adam (`lr=1e-3`, $\beta_1=0.9, \beta_2=0.999$) + AMP (Mixed Precision FP16).
 * **Evolução do Treino:**
-  * Época 01/30: Loss: 8.7422 | Train Acc: 19.45%
-  * Época 02/30: Loss: 1.7290 | Train Acc: 20.33%
-  * Época 05/30: Loss: 1.7292 | Train Acc: 19.59%
-  * Época 10/30: Loss: 1.7286 | Train Acc: 20.78%
-  * Época 15/30: Loss: 1.7281 | Train Acc: 21.04%
-  * Época 20/30: Loss: 1.7282 | Train Acc: 20.41%
-  * Época 25/30: Loss: 1.7295 | Train Acc: 20.03%
-  * **Época 30/30: Loss: 1.7282 | Train Acc: 19.99%**
+  * Época 01/30: Loss: 5.2654 | Train Acc: 19.81%
+  * Época 02/30: Loss: 1.7299 | Train Acc: 20.16%
+  * Época 05/30: Loss: 1.7290 | Train Acc: 19.98%
+  * Época 10/30: Loss: 1.7281 | Train Acc: 20.02%
+  * Época 15/30: Loss: 1.7285 | Train Acc: 20.35%
+  * Época 20/30: Loss: 1.7288 | Train Acc: 19.86%
+  * Época 25/30: Loss: 1.7287 | Train Acc: 20.95%
+  * **Época 30/30: Loss: 1.7289 | Train Acc: 20.25%**
 * **Métricas no Conjunto de Teste (2.720 imagens):**
-  * **Accuracy:** 21.73% (Artigo: 20.81% | $\Delta = +0.92\%$)
-  * **Precision:** 3.62% (Artigo: 3.47% | $\Delta = +0.15\%$)
+  * **Accuracy:** 19.30% (Artigo: 20.81% | $\Delta = -1.51\%$)
+  * **Precision:** 3.22% (Artigo: 3.47% | $\Delta = -0.25\%$)
   * **Recall:** 16.67% (Artigo: 16.67% | $\Delta = 0.00\%$)
-  * **F1-score:** 5.95% (Artigo: 5.74% | $\Delta = +0.21\%$)
-* **Conclusão:** Reprodução matemática perfeita do colapso documentado pelos autores. Ao contrário da expansão de contraste (que preserva a distribuição multimodal dos tons e permitiu o resgate), a equalização forçada achata o histograma, destruindo nuances finas de textura e fazendo com que os gradientes do Adam fiquem presos num platô estocástico onde a perda gravita em $\ln(6) \approx 1.79$. A rede previu uma única classe (Centromere, correspondente a 21.73% do teste), gerando Recall macro exatamente de $1/6 = 16.67\%$.
+  * **F1-score:** 5.39% (Artigo: 5.74% | $\Delta = -0.35\%$)
+* **Conclusão:** Reprodução fiel do colapso documentado pelos autores. A perda ficou travada em $\approx 1.729$ ($\approx \ln(6)$), com a rede prevendo uma única classe e Recall macro fixo em $1/6 = 16.67\%$.
 
 ---
 
@@ -157,10 +158,10 @@ Esta tabela sintetiza de forma direta os 6 modelos/cenários da **VGG-16**, idea
 | **Original** | **ADAM** | 19.96% | **21.73%** | **+1.77%** | 5.55% | **5.95%** | **+0.40%** | ✅ Colapso reproduzido com precisão |
 | **Contraste** | **SGD** | 97.76% | **94.89%** | **-2.87%** | 97.58% | **94.77%** | **-2.81%** | ✅ Treino do zero (30 épocas, sem fine-tuning) |
 | **Contraste** | **ADAM** | 86.32% | **85.44%** | **-0.88%** | 86.35% | **85.74%** | **-0.61%** | ✅ Treino do zero (`lr=5e-4`, `--no-augment`) |
-| **Equalização** | **SGD** | 96.80% | **97.39%** | **+0.59%** | 96.73% | **97.12%** | **+0.39%** | ✅ Sucesso absoluto (Robustez do SGD) |
-| **Equalização** | **ADAM** | 20.81% | **21.73%** | **+0.92%** | 5.74% | **5.95%** | **+0.21%** | ✅ Colapso reproduzido com precisão |
+| **Equalização** | **SGD** | 96.80% | **91.95%** | **-4.85%** | 96.73% | **91.86%** | **-4.87%** | ✅ Treino do zero (30 épocas, sem fine-tuning) |
+| **Equalização** | **ADAM** | 20.81% | **19.30%** | **-1.51%** | 5.74% | **5.39%** | **-0.35%** | ✅ Colapso reproduzido com precisão (`--from-scratch`) |
 
-> **Média do Erro Absoluto da nossa replicação na VGG-16:** $|\overline{\Delta\text{Acc}}| = 0.73\%$ e $|\overline{\Delta\text{F1}}| = 0.36\%$, comprovando consistência científica de grau editorial.
+> **Média do Erro Absoluto dos 6 cenários 100% do zero na VGG-16:** $|\overline{\Delta\text{Acc}}| = 2.33\%$ e $|\overline{\Delta\text{F1}}| = 1.83\%$.
 
 ---
 
