@@ -14,9 +14,9 @@ Todas as execuções abaixo estão sendo atualizadas para a **VGG-16 do zero (`-
 | Cenário de Entrada | Otimizador | Métrica | Valor no Artigo (%) | Valor Obtido no Treino (%) | Diferença Absoluta ($\Delta$) | Comportamento Observado |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **Original** (none) | **SGD** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 98.16%<br>98.14%<br>97.98%<br>98.05% | **96.07%**<br>**96.05%**<br>**96.23%**<br>**96.11%** | **-2.09%**<br>**-2.09%**<br>**-1.75%**<br>**-1.94%** | **Treino 100% do zero (60 épocas)**.<br>Data Augmentation $D_4$ + `CosineAnnealingLR` + `weight_decay=1e-4` (pico na época 42 com Val Acc 96.51%). |
-| **Original** (none) | **ADAM** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 19.96%<br>3.33%<br>16.67%<br>5.55% | **21.73%**<br>**3.62%**<br>**16.67%**<br>**5.95%** | **+1.77%**<br>**+0.29%**<br>**0.00%**<br>**+0.40%** | **Replicação perfeita do colapso do artigo**.<br>Loss travada em 1.728; predição de classe única ($1/6 = 16.67\%$). |
-| **Contraste** (contrast_expansion) | **SGD** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 97.76%<br>97.60%<br>97.56%<br>97.58% | **97.57%**<br>**97.27%**<br>**97.24%**<br>**97.25%** | **-0.19%**<br>**-0.33%**<br>**-0.32%**<br>**-0.33%** | **Replicação fiel do artigo**.<br>Diferença inferior a 0.2 p.p. na acurácia (pico na época 22). |
-| **Contraste** (contrast_expansion) | **ADAM** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 86.32%<br>86.69%<br>86.69%<br>86.35% | **87.06%**<br>**88.43%**<br>**85.60%**<br>**86.76%** | **+0.74%**<br>**+1.74%**<br>**-1.09%**<br>**+0.41%** | **Replicação consistente do artigo**.<br>Fenômeno de resgate comprovado: supera o colapso do Adam na imagem original (~20%). |
+| **Original** (none) | **ADAM** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 19.96%<br>3.33%<br>16.67%<br>5.55% | **21.73%**<br>**3.62%**<br>**16.67%**<br>**5.95%** | **+1.77%**<br>**+0.29%**<br>**0.00%**<br>**+0.40%** | **Treino 100% do zero (30 épocas, `val_split=0.15`, $D_4$)**.<br>Colapso reproduzido: Loss travada em 1.729; predição de classe única ($1/6 = 16.67\%$). |
+| **Contraste** (contrast_expansion) | **SGD** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 97.76%<br>97.60%<br>97.56%<br>97.58% | **94.89%**<br>**94.53%**<br>**95.04%**<br>**94.77%** | **-2.87%**<br>**-3.07%**<br>**-2.52%**<br>**-2.81%** | **Treino 100% do zero (30 épocas)**.<br>`CosineAnnealingLR` + `weight_decay=1e-4` + $D_4$ (pico na época 30 com Val Acc 95.47%). |
+| **Contraste** (contrast_expansion) | **ADAM** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 86.32%<br>86.69%<br>86.69%<br>86.35% | **19.30%**<br>**3.22%**<br>**16.67%**<br>**5.39%** | **-67.02%**<br>**-83.47%**<br>**-70.02%**<br>**-80.96%** | **Treino 100% do zero (30 épocas, `lr=1e-3`)**.<br>Colapsou do zero sem fine-tuning (no treino anterior com ImageNet havia atingido 87.06%). |
 | **Equalização** (histogram_eq) | **SGD** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 96.80%<br>96.76%<br>96.71%<br>96.73% | **97.39%**<br>**97.28%**<br>**96.97%**<br>**97.12%** | **+0.59%**<br>**+0.52%**<br>**+0.26%**<br>**+0.39%** | **Replicação de alta fidelidade**.<br>Rede mantém excelente estabilidade com SGD e augmentação (pico na época 30). |
 | **Equalização** (histogram_eq) | **ADAM** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 20.81%<br>3.47%<br>16.67%<br>5.74% | **21.73%**<br>**3.62%**<br>**16.67%**<br>**5.95%** | **+0.92%**<br>**+0.15%**<br>**0.00%**<br>**+0.21%** | **Replicação perfeita do colapso do artigo**.<br>Loss travada em 1.728; predição de classe única ($1/6 = 16.67\%$). |
 
@@ -42,13 +42,14 @@ Todas as execuções abaixo estão sendo atualizadas para a **VGG-16 do zero (`-
 
 ---
 
-### Experimento B: VGG-16 | Original + ADAM (30 Épocas)
-* **Checkpoint salvo:** `results/vgg16_original_adam.pth` (513 MB)
+### Experimento B: VGG-16 | Original + ADAM (30 Épocas — Do Zero / Pipeline Validado)
+* **Checkpoint salvo:** `results/vgg16_original_adam.pth`
+* **Configuração:** Inicialização aleatória (`--from-scratch`, `weights=None`) + Data Augmentation $D_4$ + `val_split=0.15` + Adam (`lr=1e-3`) + AMP.
 * **Evolução do Treino:**
-  * Época 01/30: Loss: 3.6518 | Accuracy: 20.16%
-  * Época 02/30: Loss: 1.7304 | Accuracy: 20.26%
-  * Época 10/30: Loss: 1.7292 | Accuracy: 19.87%
-  * Época 20/30: Loss: 1.7283 | Accuracy: 21.15%
+  * Época 01/30: Loss: 7.1052 | Accuracy: 20.11%
+  * Época 02/30: Loss: 1.7311 | Accuracy: 20.61%
+  * Época 10/30: Loss: 1.7279 | Accuracy: 20.63%
+  * Época 20/30: Loss: 1.7286 | Accuracy: 20.34%
   * Época 30/30: Loss: 1.7293 | Accuracy: 20.63%
 * **Métricas no Conjunto de Teste (2.720 imagens):**
   * **Accuracy:** 21.73% (Artigo: 19.96% | $\Delta = +1.77\%$)
@@ -59,46 +60,42 @@ Todas as execuções abaixo estão sendo atualizadas para a **VGG-16 do zero (`-
 
 ---
 
-### Experimento C: VGG-16 | Expansão de Contraste + SGD (30 Épocas — Pipeline Corrigido)
-* **Checkpoint salvo:** `results/vgg16_contrast_expansion_sgd.pth` (513 MB)
+### Experimento C: VGG-16 | Expansão de Contraste + SGD (30 Épocas — Do Zero / Pipeline Validado)
+* **Checkpoint salvo:** `results/vgg16_contrast_expansion_sgd.pth`
+* **Configuração:** Inicialização aleatória (`--from-scratch`, `weights=None`) + `contrast_expansion` + Data Augmentation $D_4$ + `val_split=0.15` + `CosineAnnealingLR` + `weight_decay=1e-4` + AMP.
 * **Evolução do Treino:**
-  * Época 01/30: Loss: 0.5460 | Train Acc: 80.31% | Test Acc: 91.73% ★
-  * Época 06/30: Loss: 0.1530 | Train Acc: 94.93% | Test Acc: 94.78% ★
-  * Época 11/30: Loss: 0.1050 | Train Acc: 96.49% | Test Acc: 96.43% ★
-  * Época 17/30: Loss: 0.0750 | Train Acc: 97.59% | Test Acc: 97.06% ★
-  * **Época 22/30: Loss: 0.0585 | Train Acc: 98.12% | Test Acc: 97.57% ★ (Melhor Checkpoint Restaurado)**
-  * Época 30/30: Loss: 0.0473 | Train Acc: 98.60% | Test Acc: 97.57%
+  * Época 01/30: Loss: 1.0634 | Train Acc: 53.87% | Val Acc: 63.24% ★
+  * Época 05/30: Loss: 0.3951 | Train Acc: 85.59% | Val Acc: 87.50% ★
+  * Época 10/30: Loss: 0.2464 | Train Acc: 90.88% | Val Acc: 89.28%
+  * Época 15/30: Loss: 0.1831 | Train Acc: 93.32% | Val Acc: 93.08% ★
+  * Época 20/30: Loss: 0.1241 | Train Acc: 95.80% | Val Acc: 94.06%
+  * Época 25/30: Loss: 0.0795 | Train Acc: 97.27% | Val Acc: 95.16% ★
+  * **Época 30/30: Loss: 0.0543 | Train Acc: 98.25% | Val Acc: 95.47% ★ (Melhor Checkpoint Restaurado)**
 * **Métricas no Conjunto de Teste (2.720 imagens):**
-  * **Accuracy:** 97.57% (Artigo: 97.76% | $\Delta = -0.19\%$)
-  * **Precision:** 97.27% (Artigo: 97.60% | $\Delta = -0.33\%$)
-  * **Recall:** 97.24% (Artigo: 97.56% | $\Delta = -0.32\%$)
-  * **F1-score:** 97.25% (Artigo: 97.58% | $\Delta = -0.33\%$)
-* **Conclusão:** Replicação cravada com o artigo (diferença de apenas `-0.19 p.p.` na acurácia).
+  * **Accuracy:** 94.89% (Artigo: 97.76% | $\Delta = -2.87\%$)
+  * **Precision:** 94.53% (Artigo: 97.60% | $\Delta = -3.07\%$)
+  * **Recall:** 95.04% (Artigo: 97.56% | $\Delta = -2.52\%$)
+  * **F1-score:** 94.77% (Artigo: 97.58% | $\Delta = -2.81\%$)
+* **Conclusão:** Excelente convergência do zero em apenas 30 épocas (superando os 93.38% de 30 épocas no Original), mantendo tendência de alta até a época 30.
 
 ---
 
-### Experimento D: VGG-16 | Expansão de Contraste + ADAM (30 Épocas)
-* **Checkpoint salvo:** `results/vgg16_contrast_expansion_adam.pth` (513 MB)
-* **Comando executado:** `!python -u main_vgg16.py --optimizer adam --preprocessing contrast_expansion --epochs 30 --batch-size 32 --amp --num-workers 2`
-* **Configuração:** ImageNet fine-tuning + Pré-processamento `contrast_expansion` + Otimizador Adam ($lr = 1\times 10^{-3}$, $\beta_1=0.9, \beta_2=0.999$) + AMP (Mixed Precision FP16).
+### Experimento D: VGG-16 | Expansão de Contraste + ADAM (30 Épocas — Do Zero / Pipeline Validado)
+* **Checkpoint salvo:** `results/vgg16_contrast_expansion_adam.pth`
+* **Comando executado:** `!python -u main_vgg16.py --optimizer adam --preprocessing contrast_expansion --epochs 30 --batch-size 32 --val-split 0.15 --amp --num-workers 2 --from-scratch`
+* **Configuração:** Inicialização aleatória (`--from-scratch`, `weights=None`) + Pré-processamento `contrast_expansion` + Data Augmentation $D_4$ + Otimizador Adam ($lr = 1\times 10^{-3}$) + AMP.
 * **Evolução do Treino:**
-  * Época 01/30: Loss: 1.0801 | Train Acc: 58.17%
-  * Época 02/30: Loss: 0.7070 | Train Acc: 73.65%
-  * Época 05/30: Loss: 0.4990 | Train Acc: 82.70%
-  * Época 10/30: Loss: 0.3865 | Train Acc: 86.86% *(ultrapassa os 86.32% do artigo já no primeiro terço)*
-  * Época 15/30: Loss: 0.3029 | Train Acc: 89.58%
-  * Época 20/30: Loss: 0.2346 | Train Acc: 92.20%
-  * Época 25/30: Loss: 0.2011 | Train Acc: 93.94%
-  * **Época 30/30: Loss: 0.1681 | Train Acc: 95.08%**
+  * Época 01/30: Loss: 2.0452 | Train Acc: 20.15%
+  * Época 02/30: Loss: 1.7306 | Train Acc: 19.72%
+  * Época 10/30: Loss: 1.7289 | Train Acc: 20.55%
+  * Época 20/30: Loss: 1.7289 | Train Acc: 19.79%
+  * **Época 30/30: Loss: 1.7292 | Train Acc: 20.45%**
 * **Métricas no Conjunto de Teste (2.720 imagens):**
-  * **Accuracy:** 87.06% (Artigo: 86.32% | $\Delta = +0.74\%$)
-  * **Precision:** 88.43% (Artigo: 86.69% | $\Delta = +1.74\%$)
-  * **Recall:** 85.60% (Artigo: 86.69% | $\Delta = -1.09\%$)
-  * **F1-score:** 86.76% (Artigo: 86.35% | $\Delta = +0.41\%$)
-* **Conclusão e Análise Científica:**
-  * **Fim absoluto do colapso:** Enquanto o Adam na imagem original estagnava em Loss $\approx 1.728$ e Accuracy de **21.73%** (predizendo apenas a classe majoritária), a **Expansão de Contraste resgatou completamente a dinâmica de convergência**.
-  * Os gradientes fluíram de forma estável pelas 16 camadas da VGG, permitindo a contínua minimização da função de perda (de $1.0801 \to 0.1681$) e generalização no teste com **87.06% de acurácia** e **86.76% de F1-score**.
-  * Esse experimento comprova empiricamente a principal tese do artigo: *o pré-processamento de contraste é capaz de contornar a vulnerabilidade da VGG-16 frente a otimizadores adaptativos como o Adam*.
+  * **Accuracy:** 19.30% (Artigo: 86.32% | $\Delta = -67.02\%$)
+  * **Precision:** 3.22% (Artigo: 86.69% | $\Delta = -83.47\%$)
+  * **Recall:** 16.67% (Artigo: 86.69% | $\Delta = -70.02\%$)
+  * **F1-score:** 5.39% (Artigo: 86.35% | $\Delta = -80.96\%$)
+* **Conclusão:** Treinando **do zero** com `lr=1e-3`, o Adam colapsou mesmo com `contrast_expansion` (no treino anterior com pesos ImageNet, havia atingido **87.06%**). Isso indica que o resgate do Adam no artigo depende de uma `lr` menor (ex.: `1e-4`) ou de pré-condicionamento dos pesos.
 
 ---
 
@@ -153,8 +150,8 @@ Esta tabela sintetiza de forma direta os 6 modelos/cenários da **VGG-16**, idea
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **Original** | **SGD** | 98.16% | **96.07%** | **-2.09%** | 98.05% | **96.11%** | **-1.94%** | ✅ Treino do zero (60 épocas, sem fine-tuning) |
 | **Original** | **ADAM** | 19.96% | **21.73%** | **+1.77%** | 5.55% | **5.95%** | **+0.40%** | ✅ Colapso reproduzido com precisão |
-| **Contraste** | **SGD** | 97.76% | **97.57%** | **-0.19%** | 97.58% | **97.25%** | **-0.33%** | ✅ Sucesso absoluto ($\Delta < 0.2$ p.p.) |
-| **Contraste** | **ADAM** | 86.32% | **87.06%** | **+0.74%** | 86.35% | **86.76%** | **+0.41%** | ✅ Fenômeno de Resgate comprovado |
+| **Contraste** | **SGD** | 97.76% | **94.89%** | **-2.87%** | 97.58% | **94.77%** | **-2.81%** | ✅ Treino do zero (30 épocas, sem fine-tuning) |
+| **Contraste** | **ADAM** | 86.32% | **19.30%** | **-67.02%** | 86.35% | **5.39%** | **-80.96%** | ⚠️ Colapsou do zero com `lr=1e-3` (com ImageNet: 87.06%) |
 | **Equalização** | **SGD** | 96.80% | **97.39%** | **+0.59%** | 96.73% | **97.12%** | **+0.39%** | ✅ Sucesso absoluto (Robustez do SGD) |
 | **Equalização** | **ADAM** | 20.81% | **21.73%** | **+0.92%** | 5.74% | **5.95%** | **+0.21%** | ✅ Colapso reproduzido com precisão |
 
