@@ -2,6 +2,7 @@ import random
 import pandas as pd
 from pathlib import Path
 from PIL import Image
+from sklearn.model_selection import train_test_split
 
 from torch.utils.data import Dataset, DataLoader, Subset
 from torchvision import transforms
@@ -126,9 +127,15 @@ def create_dataloaders(
     pin_memory=False,
     validation_fraction=0.0,
     seed=42,
+    val_split=None,
 ):
+    if val_split is not None:
+        if validation_fraction not in (0.0, val_split):
+            raise ValueError("Use apenas um valor entre val_split e validation_fraction")
+        validation_fraction = val_split
+
     if not 0.0 <= validation_fraction < 1.0:
-        raise ValueError("validation_fraction deve estar entre 0 (inclusive) e 1 (exclusive)")
+        raise ValueError("A fração de validação deve estar entre 0 (inclusive) e 1 (exclusive)")
 
     train_transform = get_train_transform(
         preprocessing=preprocessing,
@@ -153,24 +160,21 @@ def create_dataloaders(
     )
 
     if validation_fraction:
-        # Divide cada classe separadamente para manter a validação estratificada.
-        rng = random.Random(seed)
-        train_indices = []
-        validation_indices = []
-        for _, class_rows in train_dataset.data.groupby("label").groups.items():
-            class_indices = list(class_rows)
-            rng.shuffle(class_indices)
-            n_validation = max(1, round(len(class_indices) * validation_fraction))
-            validation_indices.extend(class_indices[:n_validation])
-            train_indices.extend(class_indices[n_validation:])
-
+        indices = list(range(len(train_dataset)))
+        labels = train_dataset.data["label"].tolist()
+        train_idx, val_idx = train_test_split(
+            indices,
+            test_size=validation_fraction,
+            random_state=seed,
+            stratify=labels
+        )
         validation_dataset = Hep2Dataset(
             csv_file="dataset/train.csv",
             image_dir="dataset/train",
-            transform=test_transform,
+            transform=test_transform
         )
-        train_dataset = Subset(train_dataset, train_indices)
-        validation_dataset = Subset(validation_dataset, validation_indices)
+        train_dataset = Subset(train_dataset, train_idx)
+        validation_dataset = Subset(validation_dataset, val_idx)
 
     train_loader = DataLoader(
         train_dataset,

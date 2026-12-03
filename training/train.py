@@ -29,7 +29,7 @@ def train_model(
     val_loader=None,
     max_grad_norm=None,
     return_training_info=False,
-    validation_label="Test",
+    validation_label="Val",
 ):
 
     criterion = nn.CrossEntropyLoss()
