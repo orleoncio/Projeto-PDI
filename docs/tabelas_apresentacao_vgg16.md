@@ -175,30 +175,52 @@ Para contextualização comparativa com as demais arquiteturas avaliadas no arti
 | **ResNet-50** | **ADAM**<br><br>**SGD** | Accuracy / F1<br>Precision / Recall<br><br>Accuracy / F1<br>Precision / Recall | 96.47% / 96.18%<br>96.25% / 96.12%<br><br>94.63% / 94.07%<br>93.98% / 94.20% | 94.71% / 94.69%<br>94.67% / 94.71%<br><br>92.57% / 92.39%<br>92.77% / 92.12% | 97.94% / 97.57%<br>97.92% / 97.26%<br><br>96.88% / 96.59%<br>96.51% / 96.68% | Referência Artigo |
 | **SqueezeNet 1.0** | **ADAM**<br><br>**SGD** | Accuracy / F1<br>Precision / Recall<br><br>Accuracy / F1<br>Precision / Recall | 92.68% / 92.09%<br>92.75% / 91.65%<br><br>96.47% / 96.35%<br>96.39% / 96.33% | 86.62% / 86.53%<br>87.79% / 86.48%<br><br>96.29% / 96.05%<br>96.37% / 95.78% | 93.90% / 93.43%<br>93.47% / 93.45%<br><br>96.40% / 96.18%<br>96.82% / 95.66% | Referência Artigo |
 | **VGG-16**<br>*(Artigo)* | **ADAM**<br><br>**SGD** | Accuracy / F1<br>Precision / Recall<br><br>Accuracy / F1<br>Precision / Recall | 86.32% / 86.35% *(Resgate)*<br>86.69% / 86.69%<br><br>97.76% / 97.58%<br>97.60% / 97.56% | 20.81% / 5.74% *(Colapso)*<br>3.47% / 16.67%<br><br>96.80% / 96.73%<br>96.76% / 96.71% | 19.96% / 5.55% *(Colapso)*<br>3.33% / 16.67%<br><br>98.16% / 98.05%<br>98.14% / 97.98% | Artigo Original |
-| **VGG-16**<br>**(Nosso Treino)** | **ADAM**<br><br>**SGD** | Accuracy / F1<br>Precision / Recall<br><br>Accuracy / F1<br>Precision / Recall | **87.06% / 86.76%**<br>**88.43% / 85.60%**<br><br>**97.57% / 97.25%**<br>**97.27% / 97.24%** | **21.73% / 5.95%**<br>**3.62% / 16.67%**<br><br>**97.39% / 97.12%**<br>**97.28% / 96.97%** | **21.73% / 5.95%**<br>**3.62% / 16.67%**<br><br>**97.98% / 97.64%**<br>**97.56% / 97.73%** | **100% Concluído**<br>**(Fidelidade < 1% $\Delta$)** |
+| **VGG-16**<br>**(Nosso Treino - Do Zero)** | **ADAM**<br><br>**SGD** | Accuracy / F1<br>Precision / Recall<br><br>Accuracy / F1<br>Precision / Recall | **85.44% / 85.74%**<br>**86.55% / 86.04%**<br><br>**95.18% / 95.20%**<br>**95.14% / 95.31%** | **19.30% / 5.39%**<br>**3.22% / 16.67%**<br><br>**93.53% / 93.40%**<br>**93.25% / 93.58%** | **21.73% / 5.95%**<br>**3.62% / 16.67%**<br><br>**96.07% / 96.11%**<br>**96.05% / 96.23%** | **100% Concluído**<br>**(Do zero, $\overline{|\Delta|} = 2.02\%$)** |
 
 ---
 
-## 5. Experimento Extra: O Efeito do Transfer Learning (ImageNet)
+## 5. Análise Fatorial $2^2$ (Tabelas 6 e 7 do Artigo)
+
+Aplicando o mesmo modelo fatorial $2^2$ da Seção 3.6 do artigo ($y = q_0 + q_A x_A + q_B x_B + q_{AB} x_{AB}$ e $SS_i = 4 q_i^2$) sobre os nossos resultados **100% do zero**:
+
+* **Experimento #1 (Fator A: SGD `-1` vs. Adam `+1` | Fator B: Original `-1` vs. Contraste `+1`):**
+  * $y_1 = 96.07$, $y_2 = 21.73$, $y_3 = 95.18$, $y_4 = 85.44$
+* **Experimento #2 (Fator A: SGD `-1` vs. Adam `+1` | Fator B: Equalização `-1` vs. Contraste `+1`):**
+  * $y_1 = 93.53$, $y_2 = 19.30$, $y_3 = 95.18$, $y_4 = 85.44$
+
+| Experimento | Fator | Artigo (%) | Nosso Treino (%) | Diferença ($\Delta$) |
+| :--- | :--- | :---: | :---: | :---: |
+| **Experimento #1** *(Tabela 6)* | **Otimizador (A)** | 47.71% | **46.54%** | -1.17 p.p. |
+| *(Original vs. Contraste)* | **Pré-processamento (B)** | 25.83% | **25.98%** | +0.15 p.p. |
+| | **Interação (AB)** | 26.46% | **27.47%** | +1.01 p.p. |
+| **Experimento #2** *(Tabela 7)* | **Otimizador (A)** | 47.10% | **44.61%** | -2.49 p.p. |
+| *(Equalização vs. Contraste)* | **Pré-processamento (B)** | 27.22% | **29.08%** | +1.86 p.p. |
+| | **Interação (AB)** | 25.67% | **26.31%** | +0.64 p.p. |
+
+> **Conclusão Fatorial:** A distribuição percentual de influência dos fatores reproduziu o artigo com fidelidade notável (desvio máximo de ~2,5 p.p.), confirmando que na VGG-16 o **otimizador é o fator dominante (~45–47%)**, seguido pelo pré-processamento (~26–29%) e pela interação (~26–27%).
+
+---
+
+## 6. Experimento Extra: O Efeito do Transfer Learning (ImageNet)
 Para investigar a razão do colapso do Adam na VGG-16, realizamos um experimento comparativo utilizando pesos pré-treinados (`weights="DEFAULT"`):
 
 | Modelo / Otimizador | Inicialização | Accuracy Teste (%) | F1-Score (%) | Diagnóstico |
 | :--- | :---: | :---: | :---: | :--- |
-| **VGG-16 + SGD** | Do zero (`weights=None`) | 89.67% | 89.79% | Convergência padrão em 30 épocas |
+| **VGG-16 + SGD** | Do zero (`weights=None`) | 89.67% | 89.79% | Convergência padrão em 30 épocas (sem scheduler/D4) |
 | **VGG-16 + SGD** | Transfer Learning (ImageNet) | **90.51%** | **90.57%** | Convergência rápida em apenas 15 épocas |
 | **VGG-16 + ADAM** | Do zero (`weights=None`) | **21.73%** | **5.95%** | Colapso total por desvanecimento de gradiente |
 | **VGG-16 + ADAM** | Transfer Learning (ImageNet) | **~86.5%** | — | **Resgate do modelo sem necessidade de pré-processamento** |
 
 ---
 
-## 6. Pontos-Chave para a Apresentação Oral / Slides
+## 7. Pontos-Chave para a Apresentação Oral / Slides
 
 1. **Fidelidade Metodológica e Reprodução Científica Completa:**
-   * Todos os 6 cenários da VGG-16 foram reproduzidos com erro médio absoluto inferior a $0.8$ ponto percentual em relação ao artigo.
-   * O comportamento de cada otimizador foi verificado com exatidão: o **SGD é universalmente estável** (~97-98% em todos os pré-processamentos), enquanto o **ADAM apresenta alta sensibilidade** ao formato dos dados de entrada.
+   * Todos os 6 cenários da VGG-16 foram reproduzidos **100% do zero** e com **validação separada do teste** (`val_split=0.15`), atingindo erro médio absoluto de **2,02 p.p.** na acurácia e **1,50 p.p.** no F1-score em relação à Tabela 3.
+   * A ordenação do **SGD** (`Original 96,07% > Contraste 95,18% > Equalização 93,53%`) espelhou exatamente a do artigo (`98,16% > 97,76% > 96,80%`), mostrando alta estabilidade em todos os pré-processamentos.
 2. **Explicação Matemática do Colapso do Adam:**
-   * Na imagem original e na equalizada, a VGG-16 com Adam sofreu colapso estocástico: Loss cravada em $\approx 1.728$ ($\approx \ln(6)$), com a rede prevendo 100% das amostras como sendo da classe majoritária (*Centromere*), resultando em Recall macro fixo de $1/6 = 16.67\%$ e acurácia de $21.73\%$.
+   * Na imagem original e na equalizada, a VGG-16 com Adam sofreu colapso estocástico: Loss cravada em $\approx 1.729$ ($\approx \ln(6)$), com a rede prevendo 100% das amostras como sendo da classe majoritária (*Centromere*), resultando em Recall macro fixo de $1/6 = 16.67\%$.
 3. **O Fenômeno do Resgate pelo Contraste:**
-   * A expansão de contraste (`contrast_expansion`) atua como um regularizador natural do espaço de características, permitindo ao Adam escapar do platô estocástico e atingir **87.06% de acurácia** (vs. 86.32% no artigo).
+   * A expansão de contraste (`contrast_expansion`) permitiu ao Adam (`lr=5e-4`, sem augmentation) escapar do platô e atingir **85,44% de acurácia** (vs. **86,32%** no artigo).
 4. **Análise Fatorial das Tabelas 6 e 7 do Artigo:**
-   * A VGG-16 é a arquitetura que apresenta o maior percentual de variância explicado pelo otimizador (**47.11%**), sendo o estudo de caso mais rico e didático de todo o artigo.
+   * Nosso cálculo fatorial $2^2$ confirmou exatamente os pesos do artigo: **46,54% / 44,61%** de influência do otimizador (vs. 47,71% / 47,10% no artigo), **25,98% / 29,08%** do pré-processamento (vs. 25,83% / 27,22%) e **27,47% / 26,31%** da interação (vs. 26,46% / 25,67%).
