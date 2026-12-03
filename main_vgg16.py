@@ -79,6 +79,12 @@ def parse_args():
         help="Regularização L2 / weight decay (padrão: 1e-4 para evitar overfitting)"
     )
     parser.add_argument(
+        "--val-split",
+        type=float,
+        default=0.15,
+        help="Fração do treino reservada para validação (padrão: 0.15, evita vazamento do teste)"
+    )
+    parser.add_argument(
         "--eval-only",
         action="store_true",
         help="Apenas avalia um checkpoint já salvo em results/ sem retreinar"
@@ -105,7 +111,7 @@ def main():
             or args.preprocessing == "contrast_expansion"
         )
 
-    use_augment = (not args.no_augment) and (optimizer_name == "sgd")
+    use_augment = not args.no_augment
 
     # Dispositivo
     device = torch.device(
@@ -120,17 +126,31 @@ def main():
         f"Épocas: {epochs} | Batch size: {batch_size} | Augment: {use_augment} | AMP: {args.amp and use_cuda}"
     )
 
-    # Carregamento dos dados
-    train_loader, test_loader = create_dataloaders(
-        batch_size=batch_size,
-        preprocessing=args.preprocessing,
-        normalize=use_pretrained,
-        augment=use_augment,
-        num_workers=args.num_workers,
-        pin_memory=use_cuda
-    )
+    # Carregamento dos dados (com split estratificado de validação separado do teste)
+    if args.val_split > 0.0:
+        train_loader, val_loader, test_loader = create_dataloaders(
+            batch_size=batch_size,
+            preprocessing=args.preprocessing,
+            normalize=use_pretrained,
+            augment=use_augment,
+            val_split=args.val_split,
+            num_workers=args.num_workers,
+            pin_memory=use_cuda
+        )
+    else:
+        val_loader = None
+        train_loader, test_loader = create_dataloaders(
+            batch_size=batch_size,
+            preprocessing=args.preprocessing,
+            normalize=use_pretrained,
+            augment=use_augment,
+            num_workers=args.num_workers,
+            pin_memory=use_cuda
+        )
 
     print(f"Imagens de treinamento: {len(train_loader.dataset)}")
+    if val_loader is not None:
+        print(f"Imagens de validação:   {len(val_loader.dataset)}")
     print(f"Imagens de teste:       {len(test_loader.dataset)}")
 
     # Criação da VGG-16
@@ -165,15 +185,21 @@ def main():
                 eta_min=1e-5
             )
         else:
-            # Usa os hiperparâmetros padrão do optimizer_factory (Adam: lr=1e-3, weight_decay=0.0)
+            # Usa os hiperparâmetros padrão do optimizer_factory, mantendo weight_decay no SGD
             optimizer = create_optimizer(
                 optimizer_name,
                 model,
                 lr=args.lr,
-                weight_decay=args.weight_decay if (optimizer_name == "sgd" and use_pretrained) else 0.0
+                weight_decay=args.weight_decay if optimizer_name == "sgd" else 0.0
             )
+            if optimizer_name == "sgd":
+                scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+                    optimizer,
+                    T_max=epochs,
+                    eta_min=1e-5
+                )
 
-        # Treinamento com acompanhamento em tempo real no teste e salvamento do melhor checkpoint
+        # Treinamento com acompanhamento na validação (sem vazamento do conjunto de teste)
         model = train_model(
             model=model,
             train_loader=train_loader,
@@ -182,7 +208,7 @@ def main():
             epochs=epochs,
             use_amp=args.amp,
             scheduler=scheduler,
-            val_loader=test_loader if (optimizer_name == "sgd" and use_pretrained) else None,
+            val_loader=val_loader if (optimizer_name == "sgd" and val_loader is not None) else None,
             max_grad_norm=2.0 if use_pretrained else None
         )
 

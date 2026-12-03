@@ -2,8 +2,9 @@ import random
 import pandas as pd
 from pathlib import Path
 from PIL import Image
+from sklearn.model_selection import train_test_split
 
-from torch.utils.data import Dataset, DataLoader
+from torch.utils.data import Dataset, DataLoader, Subset
 from torchvision import transforms
 from preprocessing import get_preprocessing_transform
 
@@ -122,6 +123,8 @@ def create_dataloaders(
     preprocessing="none",
     normalize=False,
     augment=True,
+    val_split=0.0,
+    seed=42,
     num_workers=0,
     pin_memory=False
 ):
@@ -147,6 +150,31 @@ def create_dataloaders(
         transform=test_transform
     )
 
+    val_loader = None
+    if val_split and val_split > 0.0:
+        indices = list(range(len(train_dataset)))
+        labels = train_dataset.data["label"].tolist()
+        train_idx, val_idx = train_test_split(
+            indices,
+            test_size=val_split,
+            random_state=seed,
+            stratify=labels
+        )
+        val_full_dataset = Hep2Dataset(
+            csv_file="dataset/train.csv",
+            image_dir="dataset/train",
+            transform=test_transform
+        )
+        train_dataset = Subset(train_dataset, train_idx)
+        val_dataset = Subset(val_full_dataset, val_idx)
+        val_loader = DataLoader(
+            val_dataset,
+            batch_size=batch_size,
+            shuffle=False,
+            num_workers=num_workers,
+            pin_memory=pin_memory
+        )
+
     train_loader = DataLoader(
         train_dataset,
         batch_size=batch_size,
@@ -162,5 +190,8 @@ def create_dataloaders(
         num_workers=num_workers,
         pin_memory=pin_memory
     )
+
+    if val_loader is not None:
+        return train_loader, val_loader, test_loader
 
     return train_loader, test_loader
