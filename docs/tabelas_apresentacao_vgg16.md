@@ -15,9 +15,9 @@ Todas as execuções abaixo estão sendo atualizadas para a **VGG-16 do zero (`-
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **Original** (none) | **SGD** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 98.16%<br>98.14%<br>97.98%<br>98.05% | **96.07%**<br>**96.05%**<br>**96.23%**<br>**96.11%** | **-2.09%**<br>**-2.09%**<br>**-1.75%**<br>**-1.94%** | **Treino 100% do zero (60 épocas)**.<br>Data Augmentation $D_4$ + `CosineAnnealingLR` + `weight_decay=1e-4` (pico na época 42 com Val Acc 96.51%). |
 | **Original** (none) | **ADAM** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 19.96%<br>3.33%<br>16.67%<br>5.55% | **21.73%**<br>**3.62%**<br>**16.67%**<br>**5.95%** | **+1.77%**<br>**+0.29%**<br>**0.00%**<br>**+0.40%** | **Treino 100% do zero (30 épocas, `val_split=0.15`, $D_4$)**.<br>Colapso reproduzido: Loss travada em 1.729; predição de classe única ($1/6 = 16.67\%$). |
-| **Contraste** (contrast_expansion) | **SGD** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 97.76%<br>97.60%<br>97.56%<br>97.58% | **94.89%**<br>**94.53%**<br>**95.04%**<br>**94.77%** | **-2.87%**<br>**-3.07%**<br>**-2.52%**<br>**-2.81%** | **Treino 100% do zero (30 épocas)**.<br>`CosineAnnealingLR` + `weight_decay=1e-4` + $D_4$ (pico na época 30 com Val Acc 95.47%). |
+| **Contraste** (contrast_expansion) | **SGD** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 97.76%<br>97.60%<br>97.56%<br>97.58% | **95.18%**<br>**95.14%**<br>**95.31%**<br>**95.20%** | **-2.58%**<br>**-2.46%**<br>**-2.25%**<br>**-2.38%** | **Treino 100% do zero (60 épocas)**.<br>`CosineAnnealingLR` + `weight_decay=1e-4` + $D_4$ (pico na época 46 com Val Acc 96.14%). |
 | **Contraste** (contrast_expansion) | **ADAM** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 86.32%<br>86.69%<br>86.69%<br>86.35% | **85.44%**<br>**86.55%**<br>**86.04%**<br>**85.74%** | **-0.88%**<br>**-0.14%**<br>**-0.65%**<br>**-0.61%** | **Treino 100% do zero (30 épocas, `lr=5e-4`, `Augment=False`, `val_split=0.15`)**.<br>Resgate reproduzido com alta fidelidade ($\Delta < 0.9$ p.p.). |
-| **Equalização** (histogram_eq) | **SGD** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 96.80%<br>96.76%<br>96.71%<br>96.73% | **91.95%**<br>**91.78%**<br>**91.98%**<br>**91.86%** | **-4.85%**<br>**-4.98%**<br>**-4.73%**<br>**-4.87%** | **Treino 100% do zero (30 épocas)**.<br>`CosineAnnealingLR` + `weight_decay=1e-4` + $D_4$ (pico na época 29 com Val Acc 93.32%). |
+| **Equalização** (histogram_eq) | **SGD** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 96.80%<br>96.76%<br>96.71%<br>96.73% | **93.53%**<br>**93.25%**<br>**93.58%**<br>**93.40%** | **-3.27%**<br>**-3.51%**<br>**-3.13%**<br>**-3.33%** | **Treino 100% do zero (60 épocas)**.<br>`CosineAnnealingLR` + `weight_decay=1e-4` + $D_4$ (pico na época 50 com Val Acc 93.63%). |
 | **Equalização** (histogram_eq) | **ADAM** | **Accuracy**<br>**Precision**<br>**Recall**<br>**F1-score** | 20.81%<br>3.47%<br>16.67%<br>5.74% | **19.30%**<br>**3.22%**<br>**16.67%**<br>**5.39%** | **-1.51%**<br>**-0.25%**<br>**0.00%**<br>**-0.35%** | **Treino 100% do zero (30 épocas, `lr=1e-3`, $D_4$, `val_split=0.15`)**.<br>Colapso reproduzido: Loss travada em 1.729; predição de classe única ($1/6 = 16.67\%$). |
 
 ---
@@ -62,24 +62,24 @@ Todas as execuções abaixo estão sendo atualizadas para a **VGG-16 do zero (`-
 
 ---
 
-### Experimento C: VGG-16 | Expansão de Contraste + SGD (30 Épocas — Do Zero / Pipeline Validado)
+### Experimento C: VGG-16 | Expansão de Contraste + SGD (60 Épocas — Do Zero / Pipeline Validado)
 * **Checkpoint salvo:** `results/vgg16_contrast_expansion_sgd.pth`
-* **Comando executado:** `!python -u main_vgg16.py --optimizer sgd --preprocessing contrast_expansion --epochs 30 --batch-size 32 --weight-decay 1e-4 --val-split 0.15 --amp --num-workers 2 --from-scratch`
+* **Comando executado:** `!python -u main_vgg16.py --optimizer sgd --preprocessing contrast_expansion --epochs 60 --batch-size 32 --weight-decay 1e-4 --val-split 0.15 --amp --num-workers 2 --from-scratch`
 * **Configuração:** Inicialização aleatória (`--from-scratch`, `weights=None`) + `contrast_expansion` + Data Augmentation $D_4$ (`Augment: True`) + `val_split=0.15` + `CosineAnnealingLR` (`lr=0.01` → `1e-5`) + `weight_decay=1e-4` + AMP.
 * **Evolução do Treino:**
-  * Época 01/30: Loss: 1.0634 | Train Acc: 53.87% | Val Acc: 63.24% ★
-  * Época 05/30: Loss: 0.3951 | Train Acc: 85.59% | Val Acc: 87.50% ★
-  * Época 10/30: Loss: 0.2464 | Train Acc: 90.88% | Val Acc: 89.28%
-  * Época 15/30: Loss: 0.1831 | Train Acc: 93.32% | Val Acc: 93.08% ★
-  * Época 20/30: Loss: 0.1241 | Train Acc: 95.80% | Val Acc: 94.06%
-  * Época 25/30: Loss: 0.0795 | Train Acc: 97.27% | Val Acc: 95.16% ★
-  * **Época 30/30: Loss: 0.0543 | Train Acc: 98.25% | Val Acc: 95.47% ★ (Melhor Checkpoint Restaurado)**
+  * Época 01/60: Loss: 1.0109 | Train Acc: 55.89% | Val Acc: 74.57% ★
+  * Época 10/60: Loss: 0.2645 | Train Acc: 90.18% | Val Acc: 91.12% ★
+  * Época 20/60: Loss: 0.1583 | Train Acc: 94.40% | Val Acc: 93.75% ★
+  * Época 30/60: Loss: 0.0846 | Train Acc: 97.06% | Val Acc: 94.67%
+  * Época 40/60: Loss: 0.0330 | Train Acc: 98.84% | Val Acc: 95.16%
+  * **Época 46/60: Loss: 0.0187 | Train Acc: 99.37% | Val Acc: 96.14% ★ (Melhor Checkpoint Restaurado)**
+  * Época 60/60: Loss: 0.0084 | Train Acc: 99.81% | Val Acc: 95.96%
 * **Métricas no Conjunto de Teste (2.720 imagens):**
-  * **Accuracy:** 94.89% (Artigo: 97.76% | $\Delta = -2.87\%$)
-  * **Precision:** 94.53% (Artigo: 97.60% | $\Delta = -3.07\%$)
-  * **Recall:** 95.04% (Artigo: 97.56% | $\Delta = -2.52\%$)
-  * **F1-score:** 94.77% (Artigo: 97.58% | $\Delta = -2.81\%$)
-* **Conclusão:** Excelente convergência do zero em apenas 30 épocas (superando os 93.38% de 30 épocas no Original), mantendo tendência de alta até a época 30.
+  * **Accuracy:** 95.18% (Artigo: 97.76% | $\Delta = -2.58\%$)
+  * **Precision:** 95.14% (Artigo: 97.60% | $\Delta = -2.46\%$)
+  * **Recall:** 95.31% (Artigo: 97.56% | $\Delta = -2.25\%$)
+  * **F1-score:** 95.20% (Artigo: 97.58% | $\Delta = -2.38\%$)
+* **Conclusão:** Excelente convergência do zero em 60 épocas (`Val Acc` chegou a `96,14%`), mantendo a mesma ordenação do artigo (`Original > Contraste > Equalização`).
 
 ---
 
@@ -104,25 +104,24 @@ Todas as execuções abaixo estão sendo atualizadas para a **VGG-16 do zero (`-
 
 ---
 
-### Experimento E: VGG-16 | Equalização de Histograma + SGD (30 Épocas — Do Zero / Pipeline Validado)
+### Experimento E: VGG-16 | Equalização de Histograma + SGD (60 Épocas — Do Zero / Pipeline Validado)
 * **Checkpoint salvo:** `results/vgg16_histogram_equalization_sgd.pth`
-* **Comando executado:** `!python -u main_vgg16.py --optimizer sgd --preprocessing histogram_equalization --epochs 30 --batch-size 32 --weight-decay 1e-4 --val-split 0.15 --amp --num-workers 2 --from-scratch`
-* **Configuração:** Inicialização aleatória (`--from-scratch`, `weights=None`) + Pré-processamento `histogram_equalization` + Data Augmentation simétrico $D_4$ (`Augment: True`) + `val_split=0.15` + Otimizador SGD (`lr=0.01`, momentum `0.9`, `weight_decay=1e-4`, `CosineAnnealingLR`) + AMP.
+* **Comando executado:** `!python -u main_vgg16.py --optimizer sgd --preprocessing histogram_equalization --epochs 60 --batch-size 32 --weight-decay 1e-4 --val-split 0.15 --amp --num-workers 2 --from-scratch`
+* **Configuração:** Inicialização aleatória (`--from-scratch`, `weights=None`) + Pré-processamento `histogram_equalization` + Data Augmentation simétrico $D_4$ (`Augment: True`) + `val_split=0.15` + Otimizador SGD (`lr=0.01` → `1e-5`, momentum `0.9`, `weight_decay=1e-4`, `CosineAnnealingLR`) + AMP.
 * **Evolução do Treino:**
-  * Época 01/30: Loss: 1.5461 | Train Acc: 30.05% | Val Acc: 40.93% ★
-  * Época 05/30: Loss: 0.7441 | Train Acc: 71.33% | Val Acc: 70.59% ★
-  * Época 10/30: Loss: 0.4604 | Train Acc: 82.87% | Val Acc: 79.29%
-  * Época 15/30: Loss: 0.3106 | Train Acc: 88.75% | Val Acc: 88.60% ★
-  * Época 20/30: Loss: 0.2008 | Train Acc: 92.81% | Val Acc: 91.24% ★
-  * Época 25/30: Loss: 0.1341 | Train Acc: 95.46% | Val Acc: 91.91%
-  * **Época 29/30: Loss: 0.1064 | Train Acc: 96.31% | Val Acc: 93.32% ★ (Melhor Checkpoint Restaurado)**
-  * Época 30/30: Loss: 0.1038 | Train Acc: 96.31% | Val Acc: 93.01%
+  * Época 01/60: Loss: 1.5440 | Train Acc: 30.63% | Val Acc: 41.12% ★
+  * Época 10/60: Loss: 0.4879 | Train Acc: 81.56% | Val Acc: 84.44% ★
+  * Época 20/60: Loss: 0.2732 | Train Acc: 90.30% | Val Acc: 90.32% ★
+  * Época 30/60: Loss: 0.1407 | Train Acc: 94.94% | Val Acc: 90.81%
+  * Época 40/60: Loss: 0.0631 | Train Acc: 97.85% | Val Acc: 93.01%
+  * **Época 50/60: Loss: 0.0217 | Train Acc: 99.30% | Val Acc: 93.63% ★ (Melhor Checkpoint Restaurado)**
+  * Época 60/60: Loss: 0.0116 | Train Acc: 99.70% | Val Acc: 93.57%
 * **Métricas no Conjunto de Teste (2.720 imagens):**
-  * **Accuracy:** 91.95% (Artigo: 96.80% | $\Delta = -4.85\%$)
-  * **Precision:** 91.78% (Artigo: 96.76% | $\Delta = -4.98\%$)
-  * **Recall:** 91.98% (Artigo: 96.71% | $\Delta = -4.73\%$)
-  * **F1-score:** 91.86% (Artigo: 96.73% | $\Delta = -4.87\%$)
-* **Conclusão:** Convergência estável do zero em 30 épocas (ainda em curva ascendente, com potencial para subir mais em 60 épocas).
+  * **Accuracy:** 93.53% (Artigo: 96.80% | $\Delta = -3.27\%$)
+  * **Precision:** 93.25% (Artigo: 96.76% | $\Delta = -3.51\%$)
+  * **Recall:** 93.58% (Artigo: 96.71% | $\Delta = -3.13\%$)
+  * **F1-score:** 93.40% (Artigo: 96.73% | $\Delta = -3.33\%$)
+* **Conclusão:** Convergência estável do zero em 60 épocas (`+1,58 p.p.` sobre as 30 épocas), reproduzindo a mesma ordem de desempenho do artigo (`Original > Contraste > Equalização`).
 
 ---
 
@@ -156,12 +155,12 @@ Esta tabela sintetiza de forma direta os 6 modelos/cenários da **VGG-16**, idea
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **Original** | **SGD** | 98.16% | **96.07%** | **-2.09%** | 98.05% | **96.11%** | **-1.94%** | ✅ Treino do zero (60 épocas, sem fine-tuning) |
 | **Original** | **ADAM** | 19.96% | **21.73%** | **+1.77%** | 5.55% | **5.95%** | **+0.40%** | ✅ Colapso reproduzido com precisão |
-| **Contraste** | **SGD** | 97.76% | **94.89%** | **-2.87%** | 97.58% | **94.77%** | **-2.81%** | ✅ Treino do zero (30 épocas, sem fine-tuning) |
+| **Contraste** | **SGD** | 97.76% | **95.18%** | **-2.58%** | 97.58% | **95.20%** | **-2.38%** | ✅ Treino do zero (60 épocas, sem fine-tuning) |
 | **Contraste** | **ADAM** | 86.32% | **85.44%** | **-0.88%** | 86.35% | **85.74%** | **-0.61%** | ✅ Treino do zero (`lr=5e-4`, `--no-augment`) |
-| **Equalização** | **SGD** | 96.80% | **91.95%** | **-4.85%** | 96.73% | **91.86%** | **-4.87%** | ✅ Treino do zero (30 épocas, sem fine-tuning) |
+| **Equalização** | **SGD** | 96.80% | **93.53%** | **-3.27%** | 96.73% | **93.40%** | **-3.33%** | ✅ Treino do zero (60 épocas, sem fine-tuning) |
 | **Equalização** | **ADAM** | 20.81% | **19.30%** | **-1.51%** | 5.74% | **5.39%** | **-0.35%** | ✅ Colapso reproduzido com precisão (`--from-scratch`) |
 
-> **Média do Erro Absoluto dos 6 cenários 100% do zero na VGG-16:** $|\overline{\Delta\text{Acc}}| = 2.33\%$ e $|\overline{\Delta\text{F1}}| = 1.83\%$.
+> **Média do Erro Absoluto dos 6 cenários 100% do zero na VGG-16:** $|\overline{\Delta\text{Acc}}| = 2.02\%$ e $|\overline{\Delta\text{F1}}| = 1.50\%$.
 
 ---
 
