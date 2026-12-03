@@ -123,11 +123,20 @@ def create_dataloaders(
     preprocessing="none",
     normalize=False,
     augment=True,
-    val_split=0.0,
-    seed=42,
     num_workers=0,
-    pin_memory=False
+    pin_memory=False,
+    validation_fraction=0.0,
+    seed=42,
+    val_split=None,
 ):
+    if val_split is not None:
+        if validation_fraction not in (0.0, val_split):
+            raise ValueError("Use apenas um valor entre val_split e validation_fraction")
+        validation_fraction = val_split
+
+    if not 0.0 <= validation_fraction < 1.0:
+        raise ValueError("A fração de validação deve estar entre 0 (inclusive) e 1 (exclusive)")
+
     train_transform = get_train_transform(
         preprocessing=preprocessing,
         normalize=normalize,
@@ -150,30 +159,22 @@ def create_dataloaders(
         transform=test_transform
     )
 
-    val_loader = None
-    if val_split and val_split > 0.0:
+    if validation_fraction:
         indices = list(range(len(train_dataset)))
         labels = train_dataset.data["label"].tolist()
         train_idx, val_idx = train_test_split(
             indices,
-            test_size=val_split,
+            test_size=validation_fraction,
             random_state=seed,
             stratify=labels
         )
-        val_full_dataset = Hep2Dataset(
+        validation_dataset = Hep2Dataset(
             csv_file="dataset/train.csv",
             image_dir="dataset/train",
             transform=test_transform
         )
         train_dataset = Subset(train_dataset, train_idx)
-        val_dataset = Subset(val_full_dataset, val_idx)
-        val_loader = DataLoader(
-            val_dataset,
-            batch_size=batch_size,
-            shuffle=False,
-            num_workers=num_workers,
-            pin_memory=pin_memory
-        )
+        validation_dataset = Subset(validation_dataset, val_idx)
 
     train_loader = DataLoader(
         train_dataset,
@@ -183,6 +184,15 @@ def create_dataloaders(
         pin_memory=pin_memory
     )
 
+    if validation_fraction:
+        validation_loader = DataLoader(
+            validation_dataset,
+            batch_size=batch_size,
+            shuffle=False,
+            num_workers=num_workers,
+            pin_memory=pin_memory,
+        )
+
     test_loader = DataLoader(
         test_dataset,
         batch_size=batch_size,
@@ -191,7 +201,6 @@ def create_dataloaders(
         pin_memory=pin_memory
     )
 
-    if val_loader is not None:
-        return train_loader, val_loader, test_loader
-
+    if validation_fraction:
+        return train_loader, validation_loader, test_loader
     return train_loader, test_loader
