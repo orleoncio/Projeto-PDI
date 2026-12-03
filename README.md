@@ -86,7 +86,7 @@ O conjunto de teste contém uma imagem (`0.png`) que também aparece no CSV de t
 
 O script seleciona GPU quando disponível, imprime accuracy, precision, recall e F1-score no conjunto de teste e salva cada checkpoint com versão, taxa, regularização e configuração de divisão no nome. `contrast_expansion` aplica o aumento de contraste já implementado no projeto (fator 1.5). Também aceita `--eval-only` para avaliar um checkpoint existente.
 
-No Colab, ative a GPU, disponibilize o projeto e o dataset, entre na raiz do projeto e execute os comandos com `!python -u`. O notebook com as seis execuções está em [treinamento_squeezenet_colab.ipynb](treinamento_squeezenet_colab.ipynb); as métricas já medidas e o estado das rodadas estão em [resultados_squeezenet.md](docs/resultados_squeezenet.md).
+No Colab, ative a GPU, disponibilize o projeto e o dataset, entre na raiz do projeto e execute os comandos com `!python -u`. O notebook com as seis execuções está em [treinamento_squeezenet_colab.ipynb](treinamento_squeezenet_colab.ipynb); as métricas já medidas e o estado das rodadas estão em [resultados_squeezenet.md](docs/resultados_squeezenet.md). Para a série atual SqueezeNet 1.0, consulte o [relatório técnico](docs/descobertas_squeezenet_artigo.md) e as [tabelas para apresentação](docs/tabelas_apresentacao_squeezenet.md).
 
 ## Trabalhos Futuros e Melhorias
 
