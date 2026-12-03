@@ -25,9 +25,9 @@ Valores do artigo retirados da Tabela 3. Δ = projeto − artigo, em pontos perc
 | Expansão de contraste | Adam | 92,68% | **92,57%** | -0,11 | 92,09% | **92,46%** | +0,37 |
 | Expansão de contraste | SGD | 96,47% | **95,00%** | -1,47 | 96,35% | **94,88%** | -1,47 |
 | Equalização | Adam¹ | 86,62% | **90,00%** | +3,38 | 86,53% | **90,14%** | +3,61 |
-| Equalização | SGD | 96,29% | **91,32%** | -4,97 | 96,05% | **91,11%** | -4,94 |
+| Equalização | SGD¹ | 96,29% | **91,32%** | -4,97 | 96,05% | **91,11%** | -4,94 |
 
-¹ A rodada final de Equalização + Adam usou `lr=0,0001` e `weight_decay=0`; as outras rodadas de Adam usaram `lr=0,001` e `weight_decay=0,0002`. Portanto, a comparação não mantém todos os hiperparâmetros constantes.
+¹ Equalização + SGD: rodada mais recente com seed 99; a execução anterior (seed 40) obteve 90,81% de accuracy e 90,67% de F1 macro. A rodada de Equalização + Adam usou `lr=0,0001` e `weight_decay=0`; as outras rodadas de Adam usaram `lr=0,001` e `weight_decay=0,0002`. Portanto, nem todas as comparações mantêm todos os hiperparâmetros constantes.
 
 ## Métricas completas do projeto
 
@@ -38,7 +38,22 @@ Valores do artigo retirados da Tabela 3. Δ = projeto − artigo, em pontos perc
 | Expansão de contraste | Adam | 92,57% | 92,75% | 92,21% | 92,46% |
 | Expansão de contraste | SGD | 95,00% | **95,16%** | 94,66% | 94,88% |
 | Equalização | Adam (`lr=0,0001`) | 90,00% | 90,54% | 89,93% | 90,14% |
-| Equalização | SGD | 91,32% | 91,22% | 91,21% | 91,11% |
+| Equalização | SGD (seed 99) | 91,32% | 91,22% | 91,21% | 91,11% |
+
+Execução anterior de Equalização + SGD (seed 40): accuracy 90,81%, precision macro 91,27%, recall macro 90,17% e F1 macro 90,67%. Os resultados são reportados por seed, sem escolher o melhor pelo teste.
+
+## Análise fatorial 2² — exploratória
+
+O artigo define dois cruzamentos: **Experimento 1:** SGD/Adam × Original/Contraste; **Experimento 2:** SGD/Adam × Equalização/Contraste. Aplicando as fórmulas das Tabelas 6 e 7 às acurácias de teste já registradas:
+
+| Experimento | Contribuição do otimizador — projeto | Pré-processamento — projeto | Interação — projeto | Artigo: otimizador / pré-processamento / interação |
+| :--- | ---: | ---: | ---: | :--- |
+| 1 — Original × Contraste | **83,99%** | **15,87%** | **0,14%** | 92,86% / 3,57% / 3,57% |
+| 2 — Equalização × Contraste | **25,87%** | **71,86%** | **2,27%** | 71,14% / 15,29% / 13,58% |
+
+Respostas usadas (ordem: SGD no primeiro pré-processamento, Adam no primeiro, SGD no segundo, Adam no segundo): **Exp. 1:** 95,92%, 93,68%, 95,00%, 92,57%; **Exp. 2:** 91,32%, 90,00%, 95,00%, 92,57%. Usando a execução anterior de SGD + equalização (seed 40; 90,81%), o Exp. 2 resulta em **17,85% / 77,69% / 4,46%**.
+
+> **Interpretação:** o artigo não informa com precisão o procedimento de treinamento nem todos os hiperparâmetros usados (como learning rate, weight decay, batch size, seeds e critério de checkpoint). Portanto, a comparação com os valores publicados é **meramente especulativa**, e não uma reprodução controlada; além disso, LR, weight decay e seeds diferem entre as condições do projeto.
 
 ## Rodadas de ajuste de Adam com equalização
 
@@ -54,9 +69,8 @@ Os resultados favorecem a hipótese de que uma taxa menor ajudou Adam a aprender
 
 - **Melhor resultado geral:** imagem original + SGD — **95,92% de accuracy e 95,49% de F1 macro**.
 - **Adam + equalização:** as tentativas iniciais ficaram perto de 20%; com `lr=0,0001`, a rodada final chegou a **90,00% de accuracy**.
-- **Comparação com o artigo:** original e contraste ficaram próximos em várias métricas; equalização + SGD teve a maior diferença negativa entre as seis configurações.
+- **Comparação com o artigo:** original e contraste ficaram próximos em várias métricas; equalização + SGD teve a maior diferença negativa entre as seis configurações. A comparação é especulativa porque o artigo não informa detalhes suficientes do treinamento e dos hiperparâmetros para reproduzi-lo exatamente.
 - A SqueezeNet foi treinada do zero, e a validação foi usada para escolher o checkpoint. O teste não foi usado nessa seleção.
 
-> **Nota:** estes resultados são da SqueezeNet 1.0 e das rodadas do notebook atual. O documento histórico `resultados_squeezenet.md` descreve checkpoints anteriores da SqueezeNet 1.1; não combine as tabelas sem identificar a versão e a configuração.
 
 Para a análise técnica completa, consulte [descobertas_squeezenet_artigo.md](./descobertas_squeezenet_artigo.md).
