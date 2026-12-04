@@ -1,0 +1,11 @@
+{
+    "preprocessing": "histogram_equalization",
+    "optimizer": "adam",
+    "epochs": 30,
+    "batch_size": 32,
+    "num_workers": 2,
+    "seed": 42,
+    "amp": true,
+    "resume": false,
+    "save_dir": "/content/drive/MyDrive/Projeto-PDI/InceptionV3"
+}
