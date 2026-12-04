@@ -1,0 +1,7 @@
+preprocessing,optimizer,accuracy,precision,recall,f1_score
+Original,SGD,92.68,93.3,92.18,92.69
+Original,Adam,95.0,95.19,94.58,94.8
+Contrast Expansion,SGD,90.96,92.41,91.41,91.37
+Contrast Expansion,Adam,93.86,94.02,94.34,93.97
+Histogram Equalization,SGD,58.35,72.23,61.64,58.61
+Histogram Equalization,Adam,90.81,91.15,89.97,90.42

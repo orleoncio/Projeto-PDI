@@ -1,0 +1,3 @@
+configuration,train_accuracy,test_accuracy,gap
+Antes da recalibração,58.986853,58.345588,0.6412650000000042
+Depois da recalibração,94.18038061965616,91.65441176470588,2.5259688549502783
