@@ -1,0 +1,7 @@
+Protocolo,Experimento,Otimizador (A),Pre-processamento (B),Interacao (AB)
+Article,Experiment I,0.66,96.11,3.24
+Article,Experiment II,0.24,98.21,1.56
+Original,Experiment I,76.19,22.87,0.94
+Original,Experiment II,36.82,37.45,25.73
+Recalibrated,Experiment I,98.79,0.12,1.09
+Recalibrated,Experiment II,66.92,33.08,0.0
