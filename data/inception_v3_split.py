@@ -181,7 +181,7 @@ def load_manifest(path, dataset_root):
     return records, _sha256(content)
 
 
-def _write_manifest(path, content):
+def write_manifest(path, content):
     lock = path.with_name(f".{path.name}.lock")
     lock.mkdir()
     temporary = None
@@ -214,7 +214,7 @@ def main():
         metadata, records = build_manifest(args.dataset_root)
         content = _encode_manifest(metadata, records)
         manifest = paths.file("splits", SPLIT_FILENAME, create_parent=True)
-        _write_manifest(manifest, content)
+        write_manifest(manifest, content)
         digest = _sha256(content)
     print(f"{manifest}\nSHA-256: {digest}\n{dict(Counter(record.split for record in records))}")
 

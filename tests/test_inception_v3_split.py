@@ -11,7 +11,7 @@ from data.inception_v3_split import (
     SPLIT_FILENAME,
     audit_dataset,
     load_manifest,
-    _write_manifest,
+    write_manifest,
 )
 from training import inception_v3_v2_paths as storage
 
@@ -106,10 +106,10 @@ class ManifestTest(unittest.TestCase):
     def test_existing_manifest_cannot_be_replaced(self):
         with TemporaryDirectory() as temp:
             path = Path(temp) / SPLIT_FILENAME
-            _write_manifest(path, b"original")
-            _write_manifest(path, b"original")
+            write_manifest(path, b"original")
+            write_manifest(path, b"original")
             with self.assertRaises(FileExistsError):
-                _write_manifest(path, b"different")
+                write_manifest(path, b"different")
             self.assertEqual(path.read_bytes(), b"original")
             self.assertEqual(list(path.parent.iterdir()), [path])
 
