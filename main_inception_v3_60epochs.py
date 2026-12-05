@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import platform
 import shutil
@@ -39,12 +40,16 @@ def parse_args():
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
     parser.add_argument("--num-workers", type=int, default=2)
     parser.add_argument("--resume", action="store_true", help="Reutiliza a execução identificada.")
+    parser.add_argument("--pause-after-first-epoch", action="store_true",
+                        help="Interrompe um novo teste curto ao fim da primeira época.")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--smoke-test", action="store_true", help="Duas épocas com seis imagens por partição.")
     mode.add_argument("--confirm-training", action="store_true", help="Autoriza 60 épocas neste cenário.")
     args = parser.parse_args()
     if args.num_workers < 0:
         parser.error("--num-workers deve ser maior ou igual a zero")
+    if args.pause_after_first_epoch and (not args.smoke_test or args.resume):
+        parser.error("--pause-after-first-epoch exige um novo --smoke-test")
     if args.device == "cuda" and not torch.cuda.is_available():
         parser.error("CUDA foi solicitada, mas está indisponível")
     return args
@@ -110,6 +115,8 @@ def _configuration(args, device, split_digest):
 
 
 def _git_commit():
+    if archived_commit := os.environ.get("PDI_SOURCE_COMMIT"):
+        return archived_commit
     try:
         return subprocess.check_output(
             ["git", "-C", str(REPOSITORY_ROOT), "rev-parse", "HEAD"],
@@ -168,7 +175,10 @@ def main():
                 args.optimizer, model, lr=configuration["learning_rate"],
                 momentum=configuration["momentum"] or 0.0, weight_decay=configuration["weight_decay"],
             )
-            train_model(model, optimizer, loaders, device, configuration, store, log=log)
+            train_model(
+                model, optimizer, loaders, device, configuration, store,
+                stop_after=1 if args.pause_after_first_epoch else None, log=log,
+            )
 
 
 if __name__ == "__main__":
