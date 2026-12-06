@@ -122,9 +122,8 @@ As respostas são a acurácia de teste em porcentagem. Os dados já treinados pr
 | Experimento 2 — dados do projeto | **25,87%** | **71,86%** | **2,27%** |
 | Experimento 2 — artigo, Tabela 7 | 71,14% | 15,29% | 13,58% |
 
-A contribuição é uma proporção da soma dos quadrados dos coeficientes; não indica, por si só, se o efeito aumenta ou reduz a acurácia. Os coeficientes `qA`, `qB` e `qAB` do projeto são, respectivamente, `-1,1675`, `-0,5075` e `-0,0475` p.p. no Experimento 1; e `-0,8100`, `1,6900` e `-0,4050` p.p. no Experimento 2.
+A contribuição é uma proporção da soma dos quadrados dos coeficientes; não indica, por si só, se o efeito aumenta ou reduz a acurácia. Os coeficientes `qA`, `qB` e `qAB` do projeto (usando a rodada mais recente `seed=99`, `91,32%` em Equalização + SGD) são, respectivamente, `-1,1675`, `-0,5075` e `-0,0475` p.p. no Experimento 1; e **`-0,9375`**, **`+1,5625`** e **`-0,2775`** p.p. no Experimento 2. *(Nota: os valores `-0,8100`, `1,6900` e `-0,4050` correspondiam à rodada anterior `seed=40` com `90,81%`, que resulta em `17,85% / 77,69% / 4,46%`.)*
 
-Esta comparação é **exploratória e meramente especulativa**, não uma reprodução controlada do desenho do artigo. O artigo não informa os hiperparâmetros completos nem detalhes suficientes para replicar exatamente os treinos.
 
 
 Para as métricas e tabelas desta série, use também [tabelas_apresentacao_squeezenet.md](./tabelas_apresentacao_squeezenet.md).

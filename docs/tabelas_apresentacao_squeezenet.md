@@ -53,7 +53,7 @@ O artigo define dois cruzamentos: **Experimento 1:** SGD/Adam × Original/Contra
 
 Respostas usadas (ordem: SGD no primeiro pré-processamento, Adam no primeiro, SGD no segundo, Adam no segundo): **Exp. 1:** 95,92%, 93,68%, 95,00%, 92,57%; **Exp. 2:** 91,32%, 90,00%, 95,00%, 92,57%. Usando a execução anterior de SGD + equalização (seed 40; 90,81%), o Exp. 2 resulta em **17,85% / 77,69% / 4,46%**.
 
-> **Interpretação:** o artigo não informa com precisão o procedimento de treinamento nem todos os hiperparâmetros usados (como learning rate, weight decay, batch size, seeds e critério de checkpoint). Portanto, a comparação com os valores publicados é **meramente especulativa**, e não uma reprodução controlada; além disso, LR, weight decay e seeds diferem entre as condições do projeto.
+> **Interpretação e correção aplicada:** o artigo não informa todos os hiperparâmetros usados (como learning rate, scheduler e normalização), e a rodada registrada acima quebrou o controle fatorial (`Equalização + Adam` usou `lr=0,0001`, `wd=0` e `seed=32`) além de sofrer subconvergência em `Equalização + SGD` (`lr=0,003` com decaimento linear até zero e sem normalização de entrada). O script `main_squeezenet.py` e o notebook `treinamento_squeezenet_colab.ipynb` foram corrigidos para usar `CosineAnnealingLR` com `SGD_LR=0,01`, `--normalize` e hiperparâmetros uniformes nos 6 cenários; reexecute o notebook em GPU para atualizar as tabelas com a nova série controlada.
 
 ## Rodadas de ajuste de Adam com equalização
 
