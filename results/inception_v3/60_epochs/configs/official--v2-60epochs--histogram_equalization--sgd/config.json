@@ -1,0 +1,61 @@
+{
+  "configuration": {
+    "architecture": "inception_v3",
+    "mode": "official",
+    "preprocessing": "histogram_equalization",
+    "optimizer": "sgd",
+    "learning_rate": 0.01,
+    "momentum": 0.9,
+    "weight_decay": 0.0,
+    "epochs": 60,
+    "milestones": [
+      30,
+      60
+    ],
+    "batch_size": 32,
+    "num_workers": 2,
+    "seed": 42,
+    "input_size": 224,
+    "classes": 6,
+    "initialization": "random_torchvision",
+    "augmentation": "horizontal_vertical_flips_and_rotation_90",
+    "normalize": false,
+    "aux_logits": false,
+    "loss": "CrossEntropyLoss",
+    "scheduler": null,
+    "amp": true,
+    "split_sha256": "0d8a77c5cc66720758c391467142fb566e2e7079a7d900b0e997472e92d07dce",
+    "source_sha256": {
+      "main_inception_v3_60epochs.py": "4cea0a18cc69497762925d8f14b397fd379b764c22b1a9cebd35a25e164de18d",
+      "data/hep2_dataset.py": "4acd99a980234d2732d0c6c38f23b82cd46d58979b7cb3d2b6cdeae956be0ee4",
+      "data/inception_v3_split.py": "34df4ed7af329b5f0230d5364064bacc0ce26ed61a29566f80feb8f70f67c69f",
+      "models/inception_v3.py": "bc2cb06eb26805aa6902d21f1068a23c8d317ef45f4a3a28763c878475b982dc",
+      "optimizers/optimizer_factory.py": "d4589f2de6f790e21184c2c75ec2cc4deb218da658b05b548b92779f0fe3468f",
+      "optimizers/sgd.py": "3bccc37847b95e0d97917617f089b678df0893982040bb8816d1952379442a84",
+      "training/inception_v3_v2_checkpoints.py": "c1f2d87edf1403768fb871c875b05f295fadf91508a96f6294f0211d1842b4aa",
+      "training/inception_v3_v2_paths.py": "de03fc6ae51cde67793a8504c4e765eee547d96e01095a82ed90ef076d50edef",
+      "training/inception_v3_v2_immutable.py": "6bab1418484d9e0ca7243537d2519726560ad59bbfc79cdd6f609cf97021e66b",
+      "training/reproducibility.py": "db842ab3f89534c5f4db60c58482036e726de7a2cd4a23938364592b7b7f2c6a",
+      "training/train_inception_v3_v2.py": "2dd4fe41cc1683a9d2a4c4a02691757c35d3b39f24dc2e8c4407b64af7270758",
+      "preprocessing/__init__.py": "40c1999bb63e38e72a48e18478d8c019b6234a5bb078be60790cf55a57818126",
+      "preprocessing/contrast_expansion.py": "5c3c699f715d0446993e69cae02eef63163ba73d95618083fd2b0689e969329f",
+      "preprocessing/histogram_equalization.py": "0344ba6cb7a56da45915631993ecdd43c9a15f03ed068a9fe3023dca0d6678ac"
+    },
+    "environment": {
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "cuda_devices": 1,
+      "python": "3.13.16",
+      "platform": "x86_64",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "pillow": "11.3.0",
+      "cuda": "13.0",
+      "cudnn": 92801,
+      "torch_threads": 1
+    }
+  },
+  "initial_git_commit": null
+}
