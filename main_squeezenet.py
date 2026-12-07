@@ -8,6 +8,7 @@ import torch
 from data.hep2_dataset import create_dataloaders, create_kfold_dataloaders
 from models.squeezenet import create_squeezenet
 from optimizers.optimizer_factory import create_optimizer
+from optimizers.sgd import SGDOptimizer
 from training.test import evaluate_model, test_model
 from training.train import train_model
 
@@ -33,6 +34,16 @@ def parse_args():
         choices=["1.0", "1.1"],
         default="1.0",
         help="Versão da arquitetura (padrão: 1.0, usada no artigo)",
+    )
+    parser.add_argument(
+        "--pretrained",
+        action="store_true",
+        help="Inicializa o extrator com pesos ImageNet e ativa normalização por canal",
+    )
+    parser.add_argument(
+        "--no-augment",
+        action="store_true",
+        help="Desativa flips e rotações aleatórias no conjunto de treino",
     )
     parser.add_argument(
         "--epochs",
@@ -147,6 +158,49 @@ def create_training_optimizer(
     return optimizer, scheduler
 
 
+def create_run_optimizer(
+    model,
+    optimizer_name,
+    learning_rate,
+    learning_rate_overridden,
+    weight_decay,
+    epochs,
+    scheduler_name,
+    pretrained,
+):
+    """Cria a configuração do treino, com grupos diferenciais no SGD pré-treinado."""
+    if (
+        pretrained
+        and optimizer_name == "sgd"
+        and not learning_rate_overridden
+        and scheduler_name == "cosine"
+    ):
+        optimizer = SGDOptimizer(
+            [
+                {"params": model.features.parameters(), "lr": 1e-3},
+                {"params": model.classifier.parameters(), "lr": 3e-3},
+            ],
+            lr=1e-3,
+            momentum=0.9,
+            weight_decay=weight_decay,
+        )
+        scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+            optimizer,
+            T_max=epochs,
+            eta_min=1e-5,
+        )
+        return optimizer, scheduler
+
+    return create_training_optimizer(
+        model,
+        optimizer_name,
+        learning_rate,
+        weight_decay,
+        epochs,
+        scheduler_name,
+    )
+
+
 def main():
     args = parse_args()
     if args.epochs < 1:
@@ -164,30 +218,57 @@ def main():
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     use_cuda = device.type == "cuda"
+    use_pretrained = args.pretrained
+    normalize = args.normalize or use_pretrained
+    use_augment = not args.no_augment
     preprocessing = args.preprocessing
     optimizer_name = args.optimizer
     prep_tag = "original" if preprocessing == "none" else preprocessing
     default_lr = 0.01 if optimizer_name == "sgd" else 1e-3
     learning_rate = args.lr if args.lr is not None else default_lr
     scheduler_name = args.scheduler or ("cosine" if optimizer_name == "sgd" else "none")
+    differential_pretrained_sgd = (
+        use_pretrained
+        and optimizer_name == "sgd"
+        and args.lr is None
+        and scheduler_name == "cosine"
+    )
+    weight_decay = (
+        0.0
+        if use_pretrained and optimizer_name == "adam"
+        else args.weight_decay
+    )
     split_tag = f"kf{args.kfold}" if args.kfold >= 2 else f"val{args.validation_fraction:g}"
     validation_description = (
         "K-fold" if args.kfold >= 2 else f"{args.validation_fraction:.0%}"
     )
-    norm_tag = "_norm" if args.normalize else ""
+    norm_tag = "_norm" if normalize else ""
+    augment_tag = "" if use_augment else "_noaug"
+    pretrained_tag = "_imagenet" if use_pretrained else ""
     sched_tag = f"_{scheduler_name}" if optimizer_name == "sgd" and scheduler_name != "linear" else ""
+    learning_rate_tag = (
+        "0.001-0.003" if differential_pretrained_sgd else f"{learning_rate:g}"
+    )
+    learning_rate_description = (
+        "features=0.001/classifier=0.003"
+        if differential_pretrained_sgd
+        else f"{learning_rate:g}"
+    )
     weights_path = Path("results") / (
         f"squeezenet{args.version.replace('.', '')}_{prep_tag}_{optimizer_name}"
-        f"_lr{learning_rate:g}_wd{args.weight_decay:g}_{split_tag}"
-        f"_ep{args.epochs}_bs{args.batch_size}_seed{args.seed}{sched_tag}{norm_tag}.pth"
+        f"_lr{learning_rate_tag}_wd{weight_decay:g}_{split_tag}"
+        f"_ep{args.epochs}_bs{args.batch_size}_seed{args.seed}"
+        f"{sched_tag}{norm_tag}{augment_tag}{pretrained_tag}.pth"
     )
 
     print(
-        f"Dispositivo: {device} | Arquitetura: SqueezeNet {args.version} (do zero) | "
+        f"Dispositivo: {device} | Arquitetura: SqueezeNet {args.version} "
+        f"({'ImageNet fine-tuning' if use_pretrained else 'do zero'}) | "
         f"Pré-processamento: {preprocessing} | Otimizador: {optimizer_name.upper()} | "
         f"Épocas: {args.epochs} | Batch size: {args.batch_size} | "
-        f"LR: {learning_rate:g} | Weight decay: {args.weight_decay:g} | "
-        f"Scheduler: {scheduler_name} | Normalize: {args.normalize} | "
+        f"LR: {learning_rate_description} | Weight decay: {weight_decay:g} | "
+        f"Augment: {use_augment} | "
+        f"Scheduler: {scheduler_name} | Normalize: {normalize} | "
         f"K-fold: {args.kfold or 'desativado'} | "
         f"Validação: {validation_description} | "
         f"AMP: {args.amp and use_cuda}"
@@ -200,7 +281,8 @@ def main():
             n_splits=args.kfold,
             batch_size=args.batch_size,
             preprocessing=preprocessing,
-            normalize=args.normalize,
+            normalize=normalize,
+            augment=use_augment,
             num_workers=args.num_workers,
             pin_memory=use_cuda,
             seed=args.seed,
@@ -209,7 +291,8 @@ def main():
         train_loader, test_loader = create_dataloaders(
             batch_size=args.batch_size,
             preprocessing=preprocessing,
-            normalize=args.normalize,
+            normalize=normalize,
+            augment=use_augment,
             num_workers=args.num_workers,
             pin_memory=use_cuda,
             validation_fraction=0.0,
@@ -220,7 +303,8 @@ def main():
         train_loader, validation_loader, test_loader = create_dataloaders(
             batch_size=args.batch_size,
             preprocessing=preprocessing,
-            normalize=args.normalize,
+            normalize=normalize,
+            augment=use_augment,
             num_workers=args.num_workers,
             pin_memory=use_cuda,
             validation_fraction=args.validation_fraction,
@@ -236,7 +320,11 @@ def main():
     print(f"Imagens de teste final: {len(test_loader.dataset)}")
 
     if args.eval_only:
-        model = create_squeezenet(num_classes=6, version=args.version).to(device)
+        model = create_squeezenet(
+            num_classes=6,
+            version=args.version,
+            pretrained=use_pretrained,
+        ).to(device)
         print(f"Carregando pesos de: {weights_path}")
         model.load_state_dict(
             torch.load(weights_path, map_location=device, weights_only=True)
@@ -246,14 +334,20 @@ def main():
         best_epochs = []
         for fold_number, (fold_train_loader, fold_validation_loader) in enumerate(folds, start=1):
             _set_seed(args.seed + fold_number)
-            fold_model = create_squeezenet(num_classes=6, version=args.version).to(device)
-            fold_optimizer, fold_scheduler = create_training_optimizer(
+            fold_model = create_squeezenet(
+                num_classes=6,
+                version=args.version,
+                pretrained=use_pretrained,
+            ).to(device)
+            fold_optimizer, fold_scheduler = create_run_optimizer(
                 fold_model,
                 optimizer_name,
                 learning_rate,
-                args.weight_decay,
+                args.lr is not None,
+                weight_decay,
                 args.epochs,
                 scheduler_name,
+                use_pretrained,
             )
             print(f"\n===== FOLD {fold_number}/{args.kfold} =====")
             fold_model, fold_info = train_model(
@@ -265,6 +359,7 @@ def main():
                 use_amp=args.amp,
                 scheduler=fold_scheduler,
                 val_loader=fold_validation_loader,
+                max_grad_norm=2.0 if use_pretrained else None,
                 return_training_info=True,
                 validation_label="Val",
             )
@@ -291,14 +386,20 @@ def main():
         # Refaz o modelo com todo o treino; o conjunto de teste continua independente.
         final_epochs = max(1, round(statistics.median(best_epochs)))
         _set_seed(args.seed + args.kfold + 1)
-        model = create_squeezenet(num_classes=6, version=args.version).to(device)
-        optimizer, scheduler = create_training_optimizer(
+        model = create_squeezenet(
+            num_classes=6,
+            version=args.version,
+            pretrained=use_pretrained,
+        ).to(device)
+        optimizer, scheduler = create_run_optimizer(
             model,
             optimizer_name,
             learning_rate,
-            args.weight_decay,
+            args.lr is not None,
+            weight_decay,
             final_epochs,
             scheduler_name,
+            use_pretrained,
         )
         print(
             "\n===== TREINO FINAL COM TODO O TREINO "
@@ -312,19 +413,26 @@ def main():
             epochs=final_epochs,
             use_amp=args.amp,
             scheduler=scheduler,
+            max_grad_norm=2.0 if use_pretrained else None,
         )
         weights_path.parent.mkdir(exist_ok=True)
         torch.save(model.state_dict(), weights_path)
         print(f"Modelo final salvo em: {weights_path}")
     else:
-        model = create_squeezenet(num_classes=6, version=args.version).to(device)
-        optimizer, scheduler = create_training_optimizer(
+        model = create_squeezenet(
+            num_classes=6,
+            version=args.version,
+            pretrained=use_pretrained,
+        ).to(device)
+        optimizer, scheduler = create_run_optimizer(
             model,
             optimizer_name,
             learning_rate,
-            args.weight_decay,
+            args.lr is not None,
+            weight_decay,
             args.epochs,
             scheduler_name,
+            use_pretrained,
         )
         model = train_model(
             model=model,
@@ -335,6 +443,7 @@ def main():
             use_amp=args.amp,
             scheduler=scheduler,
             val_loader=validation_loader,
+            max_grad_norm=2.0 if use_pretrained else None,
             validation_label="Val",
         )
 
