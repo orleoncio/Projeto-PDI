@@ -1,76 +1,73 @@
 # Tabelas para Apresentação — SqueezeNet
 
-Resumo das rodadas atuais da SqueezeNet no dataset HEp-2, preparado para slides e apresentações.
+Resultados da série controlada registrada em [treinamento_squeezenet_colab(1).ipynb](<../treinamento_squeezenet_colab(1).ipynb>), comparados aos valores publicados para a SqueezeNet 1.0.
 
-## Configuração do experimento
+## Configuração experimental
 
 | Item | Configuração |
 | :--- | :--- |
-| Arquitetura | SqueezeNet 1.0, treinada do zero (`weights=None`) |
+| Arquitetura | SqueezeNet 1.0, do zero (`weights=None`) |
 | Classes | 6 |
-| Treino / validação | 9.788 / 1.088 imagens; validação estratificada de 10% |
+| Treino / validação | 9.788 / 1.088 imagens; split estratificado de 10% |
 | Teste | 2.720 imagens |
 | Épocas / batch size | 60 / 32 |
-| Seleção do modelo | Melhor accuracy de validação |
-| Métricas | Accuracy e médias macro de precision, recall e F1 |
+| Seed | 99 para as seis condições |
+| Entrada | RGB, redimensionada para 224 × 224; sem normalização por canal |
+| Augmentação | Flips horizontal/vertical e rotações de 90° no treino |
+| Precisão | AMP em GPU |
+| Seleção do checkpoint | Maior accuracy de validação; teste usado somente na avaliação final |
 
-## Resultados principais
+Os hiperparâmetros são constantes entre os três pré-processamentos dentro de cada otimizador. Adam usa `lr=0,0001`, `weight_decay=0` e sem scheduler. SGD usa `lr=0,003`, momentum `0,9`, `weight_decay=0,0002` e `LambdaLR` linear até zero.
 
-Valores do artigo retirados da Tabela 3. Δ = projeto − artigo, em pontos percentuais.
+## Resultados da série controlada
+
+As métricas do projeto foram extraídas dos outputs do notebook. Precision, recall e F1 são médias macro.
+
+| Entrada | Otimizador | Melhor época (val.) | Accuracy teste | Precision macro | Recall macro | F1 macro |
+| :--- | :---: | ---: | ---: | ---: | ---: | ---: |
+| Original | Adam | 53 (95,96%) | **95,26%** | 94,72% | 95,29% | **94,98%** |
+| Original | SGD | 59 (94,85%) | **95,55%** | **95,78%** | **95,46%** | **95,62%** |
+| Expansão de contraste | Adam | 55 (94,49%) | **94,49%** | 94,59% | 93,47% | 93,94% |
+| Expansão de contraste | SGD | 60 (94,30%) | **95,29%** | 95,11% | 94,87% | 94,99% |
+| Equalização | Adam | 57 (92,83%) | **91,32%** | 91,75% | **91,14%** | **91,37%** |
+| Equalização | SGD | 58 (92,92%) | **90,99%** | 91,23% | 90,33% | 90,70% |
+
+## Comparação com o artigo
+
+Δ = projeto − artigo, em pontos percentuais. Os valores do artigo são da Tabela 3.
 
 | Entrada | Otimizador | Accuracy artigo | Accuracy projeto | Δ accuracy | F1 artigo | F1 projeto | Δ F1 |
 | :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Original | Adam | 93,90% | **93,68%** | -0,22 | 93,43% | **93,03%** | -0,40 |
-| Original | SGD | 96,40% | **95,92%** | -0,48 | 96,18% | **95,49%** | -0,69 |
-| Expansão de contraste | Adam | 92,68% | **92,57%** | -0,11 | 92,09% | **92,46%** | +0,37 |
-| Expansão de contraste | SGD | 96,47% | **95,00%** | -1,47 | 96,35% | **94,88%** | -1,47 |
-| Equalização | Adam¹ | 86,62% | **90,00%** | +3,38 | 86,53% | **90,14%** | +3,61 |
-| Equalização | SGD¹ | 96,29% | **91,32%** | -4,97 | 96,05% | **91,11%** | -4,94 |
+| Original | Adam | 93,90% | **95,26%** | +1,36 | 93,43% | **94,98%** | +1,55 |
+| Original | SGD | 96,40% | **95,55%** | -0,85 | 96,18% | **95,62%** | -0,56 |
+| Expansão de contraste | Adam | 92,68% | **94,49%** | +1,81 | 92,09% | **93,94%** | +1,85 |
+| Expansão de contraste | SGD | 96,47% | **95,29%** | -1,18 | 96,35% | **94,99%** | -1,36 |
+| Equalização | Adam | 86,62% | **91,32%** | +4,70 | 86,53% | **91,37%** | +4,84 |
+| Equalização | SGD | 96,29% | **90,99%** | -5,30 | 96,05% | **90,70%** | -5,35 |
 
-¹ Equalização + SGD: rodada mais recente com seed 99; a execução anterior (seed 40) obteve 90,81% de accuracy e 90,67% de F1 macro. A rodada de Equalização + Adam usou `lr=0,0001` e `weight_decay=0`; as outras rodadas de Adam usaram `lr=0,001` e `weight_decay=0,0002`. Portanto, nem todas as comparações mantêm todos os hiperparâmetros constantes.
+A diferença absoluta média nas seis condições é **2,53 p.p. em accuracy** e **2,59 p.p. em F1 macro**. A comparação com o artigo é descritiva: o artigo não informa detalhes suficientes dos hiperparâmetros e do protocolo para garantir uma reprodução idêntica.
 
-## Métricas completas do projeto
+## Análise fatorial 2²
 
-| Entrada | Otimizador | Accuracy | Precision macro | Recall macro | F1 macro |
-| :--- | :---: | ---: | ---: | ---: | ---: |
-| Original | Adam | 93,68% | 93,83% | 92,40% | 93,03% |
-| Original | SGD | **95,92%** | 95,70% | **95,32%** | **95,49%** |
-| Expansão de contraste | Adam | 92,57% | 92,75% | 92,21% | 92,46% |
-| Expansão de contraste | SGD | 95,00% | **95,16%** | 94,66% | 94,88% |
-| Equalização | Adam (`lr=0,0001`) | 90,00% | 90,54% | 89,93% | 90,14% |
-| Equalização | SGD (seed 99) | 91,32% | 91,22% | 91,21% | 91,11% |
+O Experimento 1 cruza otimizador (SGD/Adam) com entrada (Original/Contraste). O Experimento 2 cruza otimizador com entrada (Equalização/Contraste). A ordem das respostas é SGD no primeiro pré-processamento, Adam no primeiro, SGD no segundo e Adam no segundo.
 
-Execução anterior de Equalização + SGD (seed 40): accuracy 90,81%, precision macro 91,27%, recall macro 90,17% e F1 macro 90,67%. Os resultados são reportados por seed, sem escolher o melhor pelo teste.
-
-## Análise fatorial 2² — exploratória
-
-O artigo define dois cruzamentos: **Experimento 1:** SGD/Adam × Original/Contraste; **Experimento 2:** SGD/Adam × Equalização/Contraste. Aplicando as fórmulas das Tabelas 6 e 7 às acurácias de teste já registradas:
-
-| Experimento | Contribuição do otimizador — projeto | Pré-processamento — projeto | Interação — projeto | Artigo: otimizador / pré-processamento / interação |
+| Experimento | Contribuição do otimizador | Pré-processamento | Interação | Artigo: otimizador / pré-processamento / interação |
 | :--- | ---: | ---: | ---: | :--- |
-| 1 — Original × Contraste | **83,99%** | **15,87%** | **0,14%** | 92,86% / 3,57% / 3,57% |
-| 2 — Equalização × Contraste | **25,87%** | **71,86%** | **2,27%** | 71,14% / 15,29% / 13,58% |
+| 1 — Original × Contraste | **47,35%** | **42,28%** | **10,37%** | 92,86% / 3,57% / 3,57% |
+| 2 — Equalização × Contraste | **0,39%** | **97,39%** | **2,23%** | 71,14% / 15,29% / 13,58% |
 
-Respostas usadas (ordem: SGD no primeiro pré-processamento, Adam no primeiro, SGD no segundo, Adam no segundo): **Exp. 1:** 95,92%, 93,68%, 95,00%, 92,57%; **Exp. 2:** 91,32%, 90,00%, 95,00%, 92,57%. Usando a execução anterior de SGD + equalização (seed 40; 90,81%), o Exp. 2 resulta em **17,85% / 77,69% / 4,46%**.
+Respostas usadas:
 
-> **Interpretação e correção aplicada:** o artigo não informa todos os hiperparâmetros usados (como learning rate, scheduler e normalização), e a rodada registrada acima quebrou o controle fatorial (`Equalização + Adam` usou `lr=0,0001`, `wd=0` e `seed=32`) além de sofrer subconvergência em `Equalização + SGD` (`lr=0,003` com decaimento linear até zero e sem normalização de entrada). O script `main_squeezenet.py` e o notebook `treinamento_squeezenet_colab.ipynb` foram corrigidos para usar `CosineAnnealingLR` com `SGD_LR=0,01`, `--normalize` e hiperparâmetros uniformes nos 6 cenários; reexecute o notebook em GPU para atualizar as tabelas com a nova série controlada.
+- **Experimento 1:** 95,55%, 95,26%, 95,29%, 94,49%.
+- **Experimento 2:** 90,99%, 91,32%, 95,29%, 94,49%.
 
-## Rodadas de ajuste de Adam com equalização
+No Experimento 2, o efeito médio de Adam − SGD é **−0,24 p.p.**; contraste − equalização é **+3,74 p.p.**; a interação é **−1,13 p.p.**. Assim, nesta série, a accuracy média cai cerca de 3,74 p.p. com equalização em relação ao contraste, e a diferença média entre otimizadores é pequena. As contribuições são proporções da soma dos quadrados dos efeitos: não são variações de accuracy nessa mesma escala nem testes de significância.
 
-| LR | Weight decay | Observação |
-| ---: | ---: | :--- |
-| 0,003 | 0,0002 | Platô próximo a 20,6% na validação; teste com 21,73% de accuracy e 5,95% de F1 macro |
-| 0,001 | 0,0002 | O log disponível também mostrou accuracy de treino/validação próxima de 20%; sem métricas finais registradas |
-| **0,0001** | **0** | A loss voltou a cair; melhor validação de 90,90%; teste com **90,00% accuracy e 90,14% F1 macro** |
+## Mensagens principais
 
-Os resultados favorecem a hipótese de que uma taxa menor ajudou Adam a aprender com a equalização. Como também houve mudança de weight decay e seed na rodada final, isso não isola apenas o efeito do LR.
+- **Maior accuracy:** Original + SGD, **95,55%**; F1 macro **95,62%**.
+- **Equalização:** Adam obteve **91,32%** e SGD **90,99%** de accuracy, diferença de **0,33 p.p.** nesta seed.
+- **Fatorial Equalização × Contraste:** o pré-processamento responde por **97,39%** da soma de quadrados dos efeitos calculados nesta série.
+- A análise usa uma seed e deve ser interpretada como descritiva; seeds adicionais pareadas permitiriam estimar a variabilidade.
 
-## Mensagens-chave para os slides
-
-- **Melhor resultado geral:** imagem original + SGD — **95,92% de accuracy e 95,49% de F1 macro**.
-- **Adam + equalização:** as tentativas iniciais ficaram perto de 20%; com `lr=0,0001`, a rodada final chegou a **90,00% de accuracy**.
-- **Comparação com o artigo:** original e contraste ficaram próximos em várias métricas; equalização + SGD teve a maior diferença negativa entre as seis configurações. A comparação é especulativa porque o artigo não informa detalhes suficientes do treinamento e dos hiperparâmetros para reproduzi-lo exatamente.
-- A SqueezeNet foi treinada do zero, e a validação foi usada para escolher o checkpoint. O teste não foi usado nessa seleção.
-
-
-Para a análise técnica completa, consulte [descobertas_squeezenet_artigo.md](./descobertas_squeezenet_artigo.md).
+Para a descrição metodológica e os cálculos completos, consulte [descobertas_squeezenet_artigo.md](./descobertas_squeezenet_artigo.md).
