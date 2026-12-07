@@ -50,35 +50,34 @@ python main_vgg16.py --optimizer adam --epochs 30 --batch-size 32
 
 ## Treinamento da SqueezeNet
 
-A [SqueezeNet 1.1 do torchvision](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.squeezenet1_1.html) está disponível em `models/squeezenet.py`, com seis classes e sem pesos pré-treinados. O treinamento reutiliza o dataset, o otimizador e o laço de treino compartilhados, seguindo o [guia de uso das CNNs](guia_uso_cnns.md).
+A [SqueezeNet 1.0 e 1.1 do torchvision](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.squeezenet1_0.html) está disponível em `models/squeezenet.py`, com seis classes e sem pesos pré-treinados (padrão `1.0`, conforme o artigo). O treinamento reutiliza o dataset (removendo a duplicata `0.png` entre treino e teste), o otimizador e o laço de treino compartilhados, seguindo o [guia de uso das CNNs](guia_uso_cnns.md).
 
-Na raiz do projeto, compare Adam e SGD nos três cenários, mantendo SqueezeNet 1.1, 30 épocas e lote 32:
+Na raiz do projeto, compare Adam e SGD nos três cenários mantendo um desenho fatorial 2² controlado (mesmos hiperparâmetros por otimizador, `CosineAnnealingLR` no SGD e `--normalize` para padronização por canal):
 
 ```bash
-python main_squeezenet.py --preprocessing none --optimizer adam --epochs 30 --batch-size 32
-python main_squeezenet.py --preprocessing none --optimizer sgd --epochs 30 --batch-size 32
-python main_squeezenet.py --preprocessing contrast_expansion --optimizer adam --epochs 30 --batch-size 32
-python main_squeezenet.py --preprocessing contrast_expansion --optimizer sgd --epochs 30 --batch-size 32
-python main_squeezenet.py --preprocessing histogram_equalization --optimizer adam --epochs 30 --batch-size 32
-python main_squeezenet.py --preprocessing histogram_equalization --optimizer sgd --epochs 30 --batch-size 32
+python main_squeezenet.py --version 1.0 --preprocessing none --optimizer adam --lr 0.001 --normalize --epochs 60 --batch-size 32
+python main_squeezenet.py --version 1.0 --preprocessing none --optimizer sgd --lr 0.01 --scheduler cosine --normalize --epochs 60 --batch-size 32
+python main_squeezenet.py --version 1.0 --preprocessing contrast_expansion --optimizer adam --lr 0.001 --normalize --epochs 60 --batch-size 32
+python main_squeezenet.py --version 1.0 --preprocessing contrast_expansion --optimizer sgd --lr 0.01 --scheduler cosine --normalize --epochs 60 --batch-size 32
+python main_squeezenet.py --version 1.0 --preprocessing histogram_equalization --optimizer adam --lr 0.001 --normalize --epochs 60 --batch-size 32
+python main_squeezenet.py --version 1.0 --preprocessing histogram_equalization --optimizer sgd --lr 0.01 --scheduler cosine --normalize --epochs 60 --batch-size 32
 ```
 
-O treinamento usa penalização L2 (`weight_decay=2e-4`), valor da [implementação de referência da SqueezeNet](https://github.com/forresti/SqueezeNet/blob/master/SqueezeNet_v1.0/solver.prototxt). Para ImageNet, os autores usaram SGD com LR inicial `0.04`, momentum `0.9`, lote global 512 e decaimento linear. Como este projeto treina do zero por 30 épocas com lote 32 em HEp-2, o padrão adaptado é LR `1e-3`; essa taxa deve ser comparada na validação, pois o [artigo HEp-2](https://seer.ufrgs.br/rita/article/download/143545/94886/649352) não publica uma LR. Uma fração estratificada de 10% do conjunto de treino seleciona o melhor checkpoint, sem usar o teste nessa escolha. Ajuste a taxa com `--lr` e a penalização com `--weight-decay`.
+O treinamento usa penalização L2 (`weight_decay=2e-4`), valor da [implementação de referência da SqueezeNet](https://github.com/forresti/SqueezeNet/blob/master/SqueezeNet_v1.0/solver.prototxt). Para SGD em HEp-2, o padrão atualizado utiliza LR inicial `0.01` com `CosineAnnealingLR` (`--scheduler cosine`), pois o decaimento linear com `0.003` interrompia a convergência na equalização de histograma. Uma fração estratificada de 10% do conjunto de treino seleciona o melhor checkpoint, sem usar o teste nessa escolha. Ajuste a taxa com `--lr` e a penalização com `--weight-decay`.
 
 Exemplo de comparação de taxas no SGD. `--skip-test` impede consultar o teste durante a busca; compare a melhor `Val Acc` entre execuções com a mesma semente. Para medir o resultado final, use `--eval-only` com a taxa selecionada:
 
 ```bash
-python main_squeezenet.py --optimizer sgd --lr 0.001 --seed 42 --skip-test
 python main_squeezenet.py --optimizer sgd --lr 0.003 --seed 42 --skip-test
 python main_squeezenet.py --optimizer sgd --lr 0.01 --seed 42 --skip-test
-python main_squeezenet.py --optimizer sgd --lr 0.001 --seed 42 --eval-only
+python main_squeezenet.py --optimizer sgd --lr 0.01 --seed 42 --eval-only
 ```
 
-Os checkpoints incluem a taxa, o weight decay, a fração de validação e a semente no nome para preservar resultados de configurações anteriores.
+Os checkpoints incluem a versão, a taxa, o weight decay, a fração de validação, a semente, o scheduler e a normalização no nome para preservar resultados de configurações anteriores.
 
-O script seleciona GPU quando disponível, imprime accuracy, precision, recall e F1-score no conjunto de teste e salva cada checkpoint com a taxa e o weight decay no nome. `contrast_expansion` aplica o aumento de contraste já implementado no projeto (fator 1.5). Também aceita `--eval-only` para avaliar um checkpoint existente.
+O script seleciona GPU quando disponível, imprime accuracy, precision, recall e F1-score no conjunto de teste e salva cada checkpoint na pasta `results/`. `contrast_expansion` aplica o aumento de contraste já implementado no projeto (fator 1.5). Também aceita `--eval-only` para avaliar um checkpoint existente.
 
-No Colab, ative a GPU, disponibilize o projeto e o dataset, entre na raiz do projeto e execute os comandos com `!python -u`. O notebook com as seis execuções está em [treinamento_squeezenet_colab.ipynb](treinamento_squeezenet_colab.ipynb); as métricas já medidas e o estado das rodadas estão em [resultados_squeezenet.md](docs/resultados_squeezenet.md).
+No Colab, ative a GPU, disponibilize o projeto e o dataset, entre na raiz do projeto e execute os comandos com `!python -u`. O notebook com as seis execuções e a célula de análise fatorial 2² está em [treinamento_squeezenet_colab.ipynb](treinamento_squeezenet_colab.ipynb); os resultados medidos e o diagnóstico técnico estão em [descobertas_squeezenet_artigo.md](docs/descobertas_squeezenet_artigo.md) e [tabelas_apresentacao_squeezenet.md](docs/tabelas_apresentacao_squeezenet.md).
 
 ## Trabalhos Futuros e Melhorias
 
