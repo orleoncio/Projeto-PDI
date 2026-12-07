@@ -19,7 +19,8 @@ from data.inception_v3_split import SEED, SPLIT_FILENAME, load_manifest, write_m
 from models.inception_v3 import create_inception_v3
 from optimizers.optimizer_factory import create_optimizer
 from preprocessing import PREPROCESSING_OPTIONS
-from training.inception_v3_v2_checkpoints import CheckpointStore, write_text
+from training.inception_v3_v2_checkpoints import write_text
+from training.inception_v3_v2_immutable import ImmutableCheckpointStore, compatible_configuration
 from training.inception_v3_v2_paths import (
     DEFAULT_OUTPUT_ROOT,
     REPOSITORY_ROOT,
@@ -60,6 +61,7 @@ def _source_fingerprint():
         "main_inception_v3_60epochs.py", "data/hep2_dataset.py", "data/inception_v3_split.py",
         "models/inception_v3.py", "optimizers/optimizer_factory.py", "optimizers/sgd.py",
         "training/inception_v3_v2_checkpoints.py", "training/inception_v3_v2_paths.py",
+        "training/inception_v3_v2_immutable.py",
         "training/reproducibility.py", "training/train_inception_v3_v2.py",
     ]
     sources = [REPOSITORY_ROOT / filename for filename in filenames]
@@ -145,7 +147,7 @@ def main():
     device_name = ("cuda" if torch.cuda.is_available() else "cpu") if args.device == "auto" else args.device
     device = torch.device(device_name)
     configuration = _configuration(args, device, split_digest)
-    store = CheckpointStore(paths, run_id)
+    store = ImmutableCheckpointStore(paths, run_id)
     with store.writer():
         config_path = store.path("config.json", kind="configs", create_parent=True)
         if config_path.exists() != args.resume:
@@ -153,8 +155,9 @@ def main():
         git_commit = _git_commit()
         if args.resume:
             persisted = json.loads(config_path.read_text(encoding="utf-8"))
-            if persisted["configuration"] != configuration:
+            if not compatible_configuration(persisted["configuration"], configuration):
                 raise ValueError("A configuração atual diverge da configuração persistida")
+            configuration = persisted["configuration"]
         else:
             write_text(config_path, json.dumps({
                 "configuration": configuration, "initial_git_commit": git_commit,

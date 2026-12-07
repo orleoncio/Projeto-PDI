@@ -18,8 +18,9 @@ from data.inception_v3_split import SPLIT_FILENAME, load_manifest
 from models.inception_v3 import create_inception_v3
 from preprocessing import PREPROCESSING_OPTIONS
 from training.inception_v3_v2_checkpoints import (
-    BEST, FORMAT_VERSION, JOURNAL, STATE, CheckpointStore, _atomic_file, _digest, write_text,
+    BEST, FORMAT_VERSION, JOURNAL, CheckpointStore, _atomic_file, _digest, write_text,
 )
+from training.inception_v3_v2_immutable import ImmutableCheckpointStore, protocol_configuration
 from training.inception_v3_v2_paths import DEFAULT_OUTPUT_ROOT, REPOSITORY_ROOT, InceptionV3Paths
 
 
@@ -110,7 +111,7 @@ def evaluate_model(model, loader, device):
 
 
 def _scenario_store(paths, group, preprocessing, optimizer):
-    return CheckpointStore(paths, f"official--{group}--{preprocessing}--{optimizer}")
+    return ImmutableCheckpointStore(paths, f"official--{group}--{preprocessing}--{optimizer}")
 
 
 def _read_verified(store, name, digest, kind="models"):
@@ -128,9 +129,9 @@ def _completed_inventory(paths, group, digest):
     common = None
     for prep, opt in SCENARIOS:
         store = _scenario_store(paths, group, prep, opt)
-        if store.path(JOURNAL).exists() or not store.path(STATE).is_file():
+        state = store.read_published_state()
+        if not state or ("file" not in state["latest"] and store.path(JOURNAL).exists()):
             raise ValueError(f"Cenário sem publicação completa de checkpoints: {store.run_id}")
-        state = json.loads(store.path(STATE).read_text(encoding="utf-8"))
         if state["latest"]["epoch"] != 60:
             raise ValueError(f"Cenário ainda não chegou à época 60: {store.run_id}")
         config = json.loads(store.path("config.json", kind="configs").read_text(encoding="utf-8"))["configuration"]
@@ -139,13 +140,14 @@ def _completed_inventory(paths, group, digest):
             or config["epochs"] != 60 or config["split_sha256"] != digest
         ):
             raise ValueError(f"Configuração experimental incompatível: {store.run_id}")
-        comparable = {key: value for key, value in config.items()
+        comparable = {key: value for key, value in protocol_configuration(config).items()
                       if key not in {"preprocessing", "optimizer", "learning_rate", "momentum", "environment"}}
         if common is not None and common != comparable:
             raise ValueError("Há diferenças de protocolo entre os seis cenários")
         common = comparable
         for name in ROLES.values():
-            if _digest(store.path(name, kind="models")) != state["exports"][name]["sha256"]:
+            export = state["exports"][name]
+            if _digest(store.path(export.get("file", name), kind="models")) != export["sha256"]:
                 raise ValueError(f"Exportação científica corrompida: {store.run_id}/{name}")
         if any(state["exports"][f"epoch_{epoch}.pth"]["epoch"] != epoch for epoch in (30, 60)):
             raise ValueError(f"Épocas de comparação divergentes: {store.run_id}")
@@ -173,6 +175,7 @@ def prepare_selection(paths, group, data, device, output):
         roles = {}
         for role, filename in ROLES.items():
             metadata = exports[filename]
+            filename = metadata.get("file", filename)
             epoch = metadata["epoch"]
             payload = _read_verified(store, filename, metadata["sha256"])
             if payload["epoch"] != epoch or payload["configuration"] != config:
@@ -246,7 +249,7 @@ def evaluate_frozen(paths, group, data, device, output, selection_sha256):
     for scenario in document["scenarios"]:
         store = _scenario_store(paths, group, scenario["preprocessing"], scenario["optimizer"])
         for filename, metadata in scenario["source_exports"].items():
-            if _digest(store.path(filename, kind="models")) != metadata["sha256"]:
+            if _digest(store.path(metadata.get("file", filename), kind="models")) != metadata["sha256"]:
                 raise ValueError(f"Exportação original mudou após congelar a seleção: {filename}")
         for variants in scenario["epochs"].values():
             for artifact in variants.values():
