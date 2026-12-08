@@ -79,6 +79,18 @@ O script seleciona GPU quando disponível, imprime accuracy, precision, recall e
 
 No Colab, ative a GPU, disponibilize o projeto e o dataset, entre na raiz do projeto e execute os comandos com `!python -u`. O notebook com as seis execuções e a célula de análise fatorial 2² está em [treinamento_squeezenet_colab.ipynb](treinamento_squeezenet_colab.ipynb); os resultados medidos e o diagnóstico técnico estão em [descobertas_squeezenet_artigo.md](docs/descobertas_squeezenet_artigo.md) e [tabelas_apresentacao_squeezenet.md](docs/tabelas_apresentacao_squeezenet.md).
 
+## Inception V3
+
+As três edições avaliam os mesmos seis cenários, combinando imagens originais, expansão de contraste e equalização de histograma com SGD ou Adam.
+
+| Edição | Treinamento | Resultados |
+|---|---|---|
+| E1 | 30 épocas com pesos aleatórios | [Tabelas da E1](docs/tabelas_apresentacao_inception_v3.md) |
+| E2 | 60 épocas com pesos aleatórios e divisão auditada de treino, validação e teste | [Relatório da E2](docs/inception_v3_60epochs.md) · [Tabelas da E2](docs/tabelas_apresentacao_inception_v3_v2.md) |
+| E3 | 60 épocas com pesos ImageNet, usando a divisão e o protocolo de treino da E2 | [Relatório da E3](docs/inception_v3_transfer_learning.md) · [Tabelas da E3](docs/tabelas_apresentacao_inception_v3_e3.md) |
+
+Na época 60, a acurácia média dos seis cenários passou de **93,13% na E2 para 96,69% na E3**. O F1 macro passou de **93,32% para 96,43%**. Essa comparação usa as estatísticas originais de BatchNorm. O notebook da E3 abre em modo de consulta e apresenta os resultados já versionados, sem precisar de GPU ou Google Drive. [Notebook da E3](treinamento_inception_v3_transfer_learning_colab.ipynb) · [Artefatos científicos](results/inception_v3/transfer_learning/README.md)
+
 ## Trabalhos Futuros e Melhorias
 
 Além da replicação fiel do artigo original, o escopo futuro deste projeto inclui:

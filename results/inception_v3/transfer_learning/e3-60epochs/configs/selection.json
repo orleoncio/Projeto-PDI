@@ -1,0 +1,479 @@
+{
+  "protocol_version": 1,
+  "run_id": "e3-60epochs",
+  "split_sha256": "0d8a77c5cc66720758c391467142fb566e2e7079a7d900b0e997472e92d07dce",
+  "batchnorm": "original",
+  "scenarios": [
+    {
+      "preprocessing": "none",
+      "optimizer": "sgd",
+      "roles": {
+        "epoch_30": {
+          "file": "epoch_30-030-9975a0b97c0249eaa0834d157e7f2328.pth",
+          "epoch": 30,
+          "sha256": "e790283ae15e7df0063f720c964aed282e130f4860b2313224a2be622b54851a"
+        },
+        "epoch_60": {
+          "file": "epoch_60-060-9049fed1baf74dc7a6d021a7c40fd5ef.pth",
+          "epoch": 60,
+          "sha256": "ab1de74c1ea4d43f469ab84d761087820082d6843a5bfe183f129dda94478fbc"
+        },
+        "best": {
+          "file": "best_validation-056-2f5b0bd453124eb4a2aa2dd5d3851636.pth",
+          "epoch": 56,
+          "sha256": "c0af3bb2470556bbd008bba7c123397de112b7ce90828a026bf0e9a9fc08dcc7"
+        }
+      },
+      "latest": {
+        "file": "snapshot-060-cceeb9726e554bc98ae619fce622004f.pth",
+        "epoch": 60,
+        "sha256": "b130c182ed68733524996517e6b748b50dd5a2f6802efea08aa9f4bd2345f29d"
+      },
+      "history_sha256": "17d643ac9d4a809224483deec63695cee98a9066e1fb04f576f8a6804913d1aa",
+      "config_sha256": "9d6f0e763cd2902ab53de54e03497b7336e8378e38083226babfecc5584b25ed",
+      "training_environment": {
+        "device": "cuda",
+        "gpu": "Tesla T4",
+        "cuda_devices": 1,
+        "python": "3.13.16",
+        "platform": "x86_64",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "pillow": "13.0.0",
+        "cuda": "13.0",
+        "cudnn": 92801,
+        "torch_threads": 1
+      },
+      "validation_selection": {
+        "epoch": 56,
+        "train_loss": 0.018088829180307176,
+        "train_accuracy": 0.9954025337147527,
+        "validation_loss": 0.037056704798006275,
+        "validation_accuracy": 0.9889705882352942,
+        "seconds": 45.30842140599998
+      },
+      "pretrained_weights": {
+        "version": "Inception_V3_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/inception_v3_google-0cc3c7bd.pth",
+        "sha256": "0cc3c7bd75056d25e46cba549dc184522069b81e9787eff6df84f397bd52a5ef"
+      },
+      "classifier": {
+        "method": "E2 CPU reconstruction",
+        "sha256": {
+          "weight": "f1b272bbb147ba68705c82e0b5911495e4f31e2cb10979dc43f7420f2a864d98",
+          "bias": "82cdefcb5a6d299812e7936f725e87a24b390e6e6dc831e7e74ccae722eb9486"
+        }
+      },
+      "source_sha256": {
+        "data/hep2_dataset.py": "f35a7e7bb533a4c5c9655caa3ea96e28a8f2fa91d3465955772536194f3c70dc",
+        "data/inception_v3_split.py": "34df4ed7af329b5f0230d5364064bacc0ce26ed61a29566f80feb8f70f67c69f",
+        "models/inception_v3.py": "bc2cb06eb26805aa6902d21f1068a23c8d317ef45f4a3a28763c878475b982dc",
+        "optimizers/optimizer_factory.py": "d4589f2de6f790e21184c2c75ec2cc4deb218da658b05b548b92779f0fe3468f",
+        "optimizers/sgd.py": "3bccc37847b95e0d97917617f089b678df0893982040bb8816d1952379442a84",
+        "preprocessing/__init__.py": "40c1999bb63e38e72a48e18478d8c019b6234a5bb078be60790cf55a57818126",
+        "preprocessing/contrast_expansion.py": "5c3c699f715d0446993e69cae02eef63163ba73d95618083fd2b0689e969329f",
+        "preprocessing/histogram_equalization.py": "0344ba6cb7a56da45915631993ecdd43c9a15f03ed068a9fe3023dca0d6678ac",
+        "training/inception_v3_v2_checkpoints.py": "c1f2d87edf1403768fb871c875b05f295fadf91508a96f6294f0211d1842b4aa",
+        "training/inception_v3_v2_immutable.py": "6bab1418484d9e0ca7243537d2519726560ad59bbfc79cdd6f609cf97021e66b",
+        "training/inception_v3_v2_paths.py": "de03fc6ae51cde67793a8504c4e765eee547d96e01095a82ed90ef076d50edef",
+        "training/reproducibility.py": "db842ab3f89534c5f4db60c58482036e726de7a2cd4a23938364592b7b7f2c6a",
+        "training/train_inception_v3_v2.py": "2dd4fe41cc1683a9d2a4c4a02691757c35d3b39f24dc2e8c4407b64af7270758",
+        "training/inception_v3_e3_protocol.py": "00c65e5697cfd39ac65df3f8931b0b7dd51f7935aafd7d5175278c9433da864a",
+        "training/train_inception_v3_e3.py": "94fa68c8e2952434f23403a79ba7943091d1c5fd963b3bb908573f4d730fea38"
+      }
+    },
+    {
+      "preprocessing": "none",
+      "optimizer": "adam",
+      "roles": {
+        "epoch_30": {
+          "file": "epoch_30-030-e1ee8c43c2074e5f8b20bd0f2be38475.pth",
+          "epoch": 30,
+          "sha256": "bd3b968553af83769271029f29ac661e89898d44cdfb7e3ad2f29a30956c96c4"
+        },
+        "epoch_60": {
+          "file": "epoch_60-060-4f884c7c628a425bb8b8e521a0171f56.pth",
+          "epoch": 60,
+          "sha256": "ccd8d602a158d686956fd6409dd3a6bf360ebdd8a460e505e3953d278e795757"
+        },
+        "best": {
+          "file": "best_validation-044-0cba9fc132cd410aa67d0095ba006c8b.pth",
+          "epoch": 44,
+          "sha256": "3cf16c52c2a51fd7bb15a654f30a3a35750bf723018375080cf0a73dd7a90c81"
+        }
+      },
+      "latest": {
+        "file": "snapshot-060-f8d5928f8a044faeb06db1f4cfa498c0.pth",
+        "epoch": 60,
+        "sha256": "e3c664292c6472008aa68fed3bf087016f0f805852aba3d4d9179e7a7faf3a0b"
+      },
+      "history_sha256": "262b24aee02a9a5276759a528476777f1c115c130a8b47b3d826d925062a9cd2",
+      "config_sha256": "311b31381347e404e2064fc4a2f2669d277ec6cbf335d4c675ac86b803b4df64",
+      "training_environment": {
+        "device": "cuda",
+        "gpu": "Tesla T4",
+        "cuda_devices": 1,
+        "python": "3.13.16",
+        "platform": "x86_64",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "pillow": "13.0.0",
+        "cuda": "13.0",
+        "cudnn": 92801,
+        "torch_threads": 1
+      },
+      "validation_selection": {
+        "epoch": 44,
+        "train_loss": 0.03813505569759499,
+        "train_accuracy": 0.9871270944013077,
+        "validation_loss": 0.04019716571030371,
+        "validation_accuracy": 0.9889705882352942,
+        "seconds": 45.91261171299993
+      },
+      "pretrained_weights": {
+        "version": "Inception_V3_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/inception_v3_google-0cc3c7bd.pth",
+        "sha256": "0cc3c7bd75056d25e46cba549dc184522069b81e9787eff6df84f397bd52a5ef"
+      },
+      "classifier": {
+        "method": "E2 CPU reconstruction",
+        "sha256": {
+          "weight": "f1b272bbb147ba68705c82e0b5911495e4f31e2cb10979dc43f7420f2a864d98",
+          "bias": "82cdefcb5a6d299812e7936f725e87a24b390e6e6dc831e7e74ccae722eb9486"
+        }
+      },
+      "source_sha256": {
+        "data/hep2_dataset.py": "f35a7e7bb533a4c5c9655caa3ea96e28a8f2fa91d3465955772536194f3c70dc",
+        "data/inception_v3_split.py": "34df4ed7af329b5f0230d5364064bacc0ce26ed61a29566f80feb8f70f67c69f",
+        "models/inception_v3.py": "bc2cb06eb26805aa6902d21f1068a23c8d317ef45f4a3a28763c878475b982dc",
+        "optimizers/optimizer_factory.py": "d4589f2de6f790e21184c2c75ec2cc4deb218da658b05b548b92779f0fe3468f",
+        "optimizers/sgd.py": "3bccc37847b95e0d97917617f089b678df0893982040bb8816d1952379442a84",
+        "preprocessing/__init__.py": "40c1999bb63e38e72a48e18478d8c019b6234a5bb078be60790cf55a57818126",
+        "preprocessing/contrast_expansion.py": "5c3c699f715d0446993e69cae02eef63163ba73d95618083fd2b0689e969329f",
+        "preprocessing/histogram_equalization.py": "0344ba6cb7a56da45915631993ecdd43c9a15f03ed068a9fe3023dca0d6678ac",
+        "training/inception_v3_v2_checkpoints.py": "c1f2d87edf1403768fb871c875b05f295fadf91508a96f6294f0211d1842b4aa",
+        "training/inception_v3_v2_immutable.py": "6bab1418484d9e0ca7243537d2519726560ad59bbfc79cdd6f609cf97021e66b",
+        "training/inception_v3_v2_paths.py": "de03fc6ae51cde67793a8504c4e765eee547d96e01095a82ed90ef076d50edef",
+        "training/reproducibility.py": "db842ab3f89534c5f4db60c58482036e726de7a2cd4a23938364592b7b7f2c6a",
+        "training/train_inception_v3_v2.py": "2dd4fe41cc1683a9d2a4c4a02691757c35d3b39f24dc2e8c4407b64af7270758",
+        "training/inception_v3_e3_protocol.py": "00c65e5697cfd39ac65df3f8931b0b7dd51f7935aafd7d5175278c9433da864a",
+        "training/train_inception_v3_e3.py": "94fa68c8e2952434f23403a79ba7943091d1c5fd963b3bb908573f4d730fea38"
+      }
+    },
+    {
+      "preprocessing": "contrast_expansion",
+      "optimizer": "sgd",
+      "roles": {
+        "epoch_30": {
+          "file": "epoch_30-030-d78c5200d1cb44e6a28900fcc4bc4470.pth",
+          "epoch": 30,
+          "sha256": "2484a640208b7e95cea1daa58b31fceb168930fd7a901cf9a4fdb36b8a410cf9"
+        },
+        "epoch_60": {
+          "file": "epoch_60-060-c07a00ae401d4769af9f644f952e5181.pth",
+          "epoch": 60,
+          "sha256": "fb56d99e3bc2ba8712ff05c04ec2bf9720ea8e126c60290a090a10af33c36a70"
+        },
+        "best": {
+          "file": "best_validation-033-b6aa47b10853413d842c612a44c2ca99.pth",
+          "epoch": 33,
+          "sha256": "c63fdd5833fd0f8a32bd4816a9d92dd44fd2bbc1a12b74b6d791924f4ac911f1"
+        }
+      },
+      "latest": {
+        "file": "snapshot-060-bb8de55b5ada4b5bafa9ed0ff241b552.pth",
+        "epoch": 60,
+        "sha256": "2e039e65c2d8aa613b1c2cefc0983f12be72765aa9d60dd9f34381e064c57936"
+      },
+      "history_sha256": "f066e077611b80899aa9b47a3a5981c2ef43ff4083e7c24e96e2afd45cd1dfbe",
+      "config_sha256": "4a10b1c9c5d4571b211ec1ee6bed42193071c406370d33a4b8fc5838eff24e00",
+      "training_environment": {
+        "device": "cuda",
+        "gpu": "Tesla T4",
+        "cuda_devices": 1,
+        "python": "3.13.16",
+        "platform": "x86_64",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "pillow": "13.0.0",
+        "cuda": "13.0",
+        "cudnn": 92801,
+        "torch_threads": 1
+      },
+      "validation_selection": {
+        "epoch": 33,
+        "train_loss": 0.03318271000730083,
+        "train_accuracy": 0.9886595831630568,
+        "validation_loss": 0.05315808198065497,
+        "validation_accuracy": 0.9862132352941176,
+        "seconds": 47.42495024799973
+      },
+      "pretrained_weights": {
+        "version": "Inception_V3_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/inception_v3_google-0cc3c7bd.pth",
+        "sha256": "0cc3c7bd75056d25e46cba549dc184522069b81e9787eff6df84f397bd52a5ef"
+      },
+      "classifier": {
+        "method": "E2 CPU reconstruction",
+        "sha256": {
+          "weight": "f1b272bbb147ba68705c82e0b5911495e4f31e2cb10979dc43f7420f2a864d98",
+          "bias": "82cdefcb5a6d299812e7936f725e87a24b390e6e6dc831e7e74ccae722eb9486"
+        }
+      },
+      "source_sha256": {
+        "data/hep2_dataset.py": "f35a7e7bb533a4c5c9655caa3ea96e28a8f2fa91d3465955772536194f3c70dc",
+        "data/inception_v3_split.py": "34df4ed7af329b5f0230d5364064bacc0ce26ed61a29566f80feb8f70f67c69f",
+        "models/inception_v3.py": "bc2cb06eb26805aa6902d21f1068a23c8d317ef45f4a3a28763c878475b982dc",
+        "optimizers/optimizer_factory.py": "d4589f2de6f790e21184c2c75ec2cc4deb218da658b05b548b92779f0fe3468f",
+        "optimizers/sgd.py": "3bccc37847b95e0d97917617f089b678df0893982040bb8816d1952379442a84",
+        "preprocessing/__init__.py": "40c1999bb63e38e72a48e18478d8c019b6234a5bb078be60790cf55a57818126",
+        "preprocessing/contrast_expansion.py": "5c3c699f715d0446993e69cae02eef63163ba73d95618083fd2b0689e969329f",
+        "preprocessing/histogram_equalization.py": "0344ba6cb7a56da45915631993ecdd43c9a15f03ed068a9fe3023dca0d6678ac",
+        "training/inception_v3_v2_checkpoints.py": "c1f2d87edf1403768fb871c875b05f295fadf91508a96f6294f0211d1842b4aa",
+        "training/inception_v3_v2_immutable.py": "6bab1418484d9e0ca7243537d2519726560ad59bbfc79cdd6f609cf97021e66b",
+        "training/inception_v3_v2_paths.py": "de03fc6ae51cde67793a8504c4e765eee547d96e01095a82ed90ef076d50edef",
+        "training/reproducibility.py": "db842ab3f89534c5f4db60c58482036e726de7a2cd4a23938364592b7b7f2c6a",
+        "training/train_inception_v3_v2.py": "2dd4fe41cc1683a9d2a4c4a02691757c35d3b39f24dc2e8c4407b64af7270758",
+        "training/inception_v3_e3_protocol.py": "00c65e5697cfd39ac65df3f8931b0b7dd51f7935aafd7d5175278c9433da864a",
+        "training/train_inception_v3_e3.py": "94fa68c8e2952434f23403a79ba7943091d1c5fd963b3bb908573f4d730fea38"
+      }
+    },
+    {
+      "preprocessing": "contrast_expansion",
+      "optimizer": "adam",
+      "roles": {
+        "epoch_30": {
+          "file": "epoch_30-030-a02d5ff542234dd6a22fd22dd5315d4d.pth",
+          "epoch": 30,
+          "sha256": "a6f2f14cc71746b9154e1b0fc1ad05006efa2ea865a5af3a9fe884ec70d37af4"
+        },
+        "epoch_60": {
+          "file": "epoch_60-060-37a12980a5c14d7294197299412d008d.pth",
+          "epoch": 60,
+          "sha256": "2e3f5aa689b69a4ac095955844db6e3082979b8288d1b7e0710cb977ffad1010"
+        },
+        "best": {
+          "file": "best_validation-058-c9ba176ac43e41d59723ae95fd6b3a97.pth",
+          "epoch": 58,
+          "sha256": "01508d1794c87804d7fd717fe6e9dc53ebd475a4ed4aaca38ecfadec9f884a58"
+        }
+      },
+      "storage": "models_only",
+      "publication_sha256": "472cc15e42e8e58d69e2831387bd63e55fe5c63aa44f68c8342df232ab229742",
+      "history_sha256": "80b6a69899937f7f4040b70daf9cb06feb146eeaad39a5fcf47ecb122e11cec7",
+      "config_sha256": "abb48dee85621120ab2582f14bf2c5a8248af71cba3228b036bb18db77e96c0c",
+      "training_environment": {
+        "device": "cuda",
+        "gpu": "Tesla T4",
+        "cuda_devices": 1,
+        "python": "3.13.16",
+        "platform": "x86_64",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "pillow": "13.0.0",
+        "cuda": "13.0",
+        "cudnn": 92801,
+        "torch_threads": 1
+      },
+      "validation_selection": {
+        "epoch": 58,
+        "train_loss": 0.03210518848071804,
+        "train_accuracy": 0.9912137310993052,
+        "validation_loss": 0.030020491387832034,
+        "validation_accuracy": 0.9898897058823529,
+        "seconds": 46.483346838000216
+      },
+      "pretrained_weights": {
+        "version": "Inception_V3_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/inception_v3_google-0cc3c7bd.pth",
+        "sha256": "0cc3c7bd75056d25e46cba549dc184522069b81e9787eff6df84f397bd52a5ef"
+      },
+      "classifier": {
+        "method": "E2 CPU reconstruction",
+        "sha256": {
+          "weight": "f1b272bbb147ba68705c82e0b5911495e4f31e2cb10979dc43f7420f2a864d98",
+          "bias": "82cdefcb5a6d299812e7936f725e87a24b390e6e6dc831e7e74ccae722eb9486"
+        }
+      },
+      "source_sha256": {
+        "data/hep2_dataset.py": "f35a7e7bb533a4c5c9655caa3ea96e28a8f2fa91d3465955772536194f3c70dc",
+        "data/inception_v3_split.py": "34df4ed7af329b5f0230d5364064bacc0ce26ed61a29566f80feb8f70f67c69f",
+        "models/inception_v3.py": "bc2cb06eb26805aa6902d21f1068a23c8d317ef45f4a3a28763c878475b982dc",
+        "optimizers/optimizer_factory.py": "d4589f2de6f790e21184c2c75ec2cc4deb218da658b05b548b92779f0fe3468f",
+        "optimizers/sgd.py": "3bccc37847b95e0d97917617f089b678df0893982040bb8816d1952379442a84",
+        "preprocessing/__init__.py": "40c1999bb63e38e72a48e18478d8c019b6234a5bb078be60790cf55a57818126",
+        "preprocessing/contrast_expansion.py": "5c3c699f715d0446993e69cae02eef63163ba73d95618083fd2b0689e969329f",
+        "preprocessing/histogram_equalization.py": "0344ba6cb7a56da45915631993ecdd43c9a15f03ed068a9fe3023dca0d6678ac",
+        "training/inception_v3_v2_checkpoints.py": "c1f2d87edf1403768fb871c875b05f295fadf91508a96f6294f0211d1842b4aa",
+        "training/inception_v3_v2_immutable.py": "6bab1418484d9e0ca7243537d2519726560ad59bbfc79cdd6f609cf97021e66b",
+        "training/inception_v3_v2_paths.py": "de03fc6ae51cde67793a8504c4e765eee547d96e01095a82ed90ef076d50edef",
+        "training/reproducibility.py": "db842ab3f89534c5f4db60c58482036e726de7a2cd4a23938364592b7b7f2c6a",
+        "training/train_inception_v3_v2.py": "2dd4fe41cc1683a9d2a4c4a02691757c35d3b39f24dc2e8c4407b64af7270758",
+        "training/inception_v3_e3_protocol.py": "00c65e5697cfd39ac65df3f8931b0b7dd51f7935aafd7d5175278c9433da864a",
+        "training/train_inception_v3_e3.py": "94fa68c8e2952434f23403a79ba7943091d1c5fd963b3bb908573f4d730fea38"
+      }
+    },
+    {
+      "preprocessing": "histogram_equalization",
+      "optimizer": "sgd",
+      "roles": {
+        "epoch_30": {
+          "file": "epoch_30-030-c7af59c315d94d1db60129eda698e5c3.pth",
+          "epoch": 30,
+          "sha256": "cd97eafc111f21592e51f44282ee1ec09355709124ea35a2d386e74b97df108f"
+        },
+        "epoch_60": {
+          "file": "epoch_60-060-a698f5f5a27448038085721ed0cbfcfa.pth",
+          "epoch": 60,
+          "sha256": "a8fe7cda5baf1b0a50c52856dabcc101bd28cce529703cb56b60a021e2fd4b8e"
+        },
+        "best": {
+          "file": "best_validation-059-4c2a13ba19fa42d99273b6f35afff0a9.pth",
+          "epoch": 59,
+          "sha256": "9600f663a964462420bcd359b23737c480c69aa6deaf05740d3499cc312e874d"
+        }
+      },
+      "storage": "models_only",
+      "publication_sha256": "8ab96aaf17527b430f369adcb9cdd1d103474fc502459baa4df67a82989c6b5d",
+      "history_sha256": "16d8d810b49243c22410b4cd9f246f4f94f4d7e35feb5950d568d9e2af586135",
+      "config_sha256": "46a19307eb6ed30e53b3ca333ea8dc2fb7d752dfca124fdf28c6395b3641fb3e",
+      "training_environment": {
+        "device": "cuda",
+        "gpu": "Tesla T4",
+        "cuda_devices": 1,
+        "python": "3.13.16",
+        "platform": "x86_64",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "pillow": "13.0.0",
+        "cuda": "13.0",
+        "cudnn": 92801,
+        "torch_threads": 1
+      },
+      "validation_selection": {
+        "epoch": 59,
+        "train_loss": 0.02001498754067376,
+        "train_accuracy": 0.9934613812832039,
+        "validation_loss": 0.05593725133290076,
+        "validation_accuracy": 0.9770220588235294,
+        "seconds": 47.024594600000455
+      },
+      "pretrained_weights": {
+        "version": "Inception_V3_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/inception_v3_google-0cc3c7bd.pth",
+        "sha256": "0cc3c7bd75056d25e46cba549dc184522069b81e9787eff6df84f397bd52a5ef"
+      },
+      "classifier": {
+        "method": "E2 CPU reconstruction",
+        "sha256": {
+          "weight": "f1b272bbb147ba68705c82e0b5911495e4f31e2cb10979dc43f7420f2a864d98",
+          "bias": "82cdefcb5a6d299812e7936f725e87a24b390e6e6dc831e7e74ccae722eb9486"
+        }
+      },
+      "source_sha256": {
+        "data/hep2_dataset.py": "f35a7e7bb533a4c5c9655caa3ea96e28a8f2fa91d3465955772536194f3c70dc",
+        "data/inception_v3_split.py": "34df4ed7af329b5f0230d5364064bacc0ce26ed61a29566f80feb8f70f67c69f",
+        "models/inception_v3.py": "bc2cb06eb26805aa6902d21f1068a23c8d317ef45f4a3a28763c878475b982dc",
+        "optimizers/optimizer_factory.py": "d4589f2de6f790e21184c2c75ec2cc4deb218da658b05b548b92779f0fe3468f",
+        "optimizers/sgd.py": "3bccc37847b95e0d97917617f089b678df0893982040bb8816d1952379442a84",
+        "preprocessing/__init__.py": "40c1999bb63e38e72a48e18478d8c019b6234a5bb078be60790cf55a57818126",
+        "preprocessing/contrast_expansion.py": "5c3c699f715d0446993e69cae02eef63163ba73d95618083fd2b0689e969329f",
+        "preprocessing/histogram_equalization.py": "0344ba6cb7a56da45915631993ecdd43c9a15f03ed068a9fe3023dca0d6678ac",
+        "training/inception_v3_v2_checkpoints.py": "c1f2d87edf1403768fb871c875b05f295fadf91508a96f6294f0211d1842b4aa",
+        "training/inception_v3_v2_immutable.py": "6bab1418484d9e0ca7243537d2519726560ad59bbfc79cdd6f609cf97021e66b",
+        "training/inception_v3_v2_paths.py": "de03fc6ae51cde67793a8504c4e765eee547d96e01095a82ed90ef076d50edef",
+        "training/reproducibility.py": "db842ab3f89534c5f4db60c58482036e726de7a2cd4a23938364592b7b7f2c6a",
+        "training/train_inception_v3_v2.py": "2dd4fe41cc1683a9d2a4c4a02691757c35d3b39f24dc2e8c4407b64af7270758",
+        "training/inception_v3_e3_protocol.py": "00c65e5697cfd39ac65df3f8931b0b7dd51f7935aafd7d5175278c9433da864a",
+        "training/train_inception_v3_e3.py": "94fa68c8e2952434f23403a79ba7943091d1c5fd963b3bb908573f4d730fea38"
+      }
+    },
+    {
+      "preprocessing": "histogram_equalization",
+      "optimizer": "adam",
+      "roles": {
+        "epoch_30": {
+          "file": "epoch_30-030-b18fa94ca9a74745acc1c24792dcf79f.pth",
+          "epoch": 30,
+          "sha256": "683b8101ba9463e95eb2d9a094e7692480e2d25cc07d72733c748b86e1ba2fc3"
+        },
+        "epoch_60": {
+          "file": "epoch_60-060-37719e47e2fc46a6bb6131d7a71813cd.pth",
+          "epoch": 60,
+          "sha256": "d5f7c92171857ade799703b4a254eeb501e42262102260d3197b2eda9badb7fd"
+        },
+        "best": {
+          "file": "best_validation-045-038f638388144085a1b73f5d070f0248.pth",
+          "epoch": 45,
+          "sha256": "fef5f3ea9ba49cbbef5e87aa8360e6e740f73585d34e97728dce2c20aad12095"
+        }
+      },
+      "storage": "models_only",
+      "publication_sha256": "7294da20a06e51f19c397b4ac0d86f1ed81afcebe8162cdd65e5c6bddc68c4ca",
+      "history_sha256": "a5a7fb7fcb7c3a5a276569e11e6abe874f2a589f0251464b3de10e85b8ba4d88",
+      "config_sha256": "42a7b55877162a743f82be179cf6da214320cfe801208117180852d8c7e98af9",
+      "training_environment": {
+        "device": "cuda",
+        "gpu": "Tesla T4",
+        "cuda_devices": 1,
+        "python": "3.13.16",
+        "platform": "x86_64",
+        "torch": "2.14.1+cu130",
+        "torchvision": "0.29.1+cu130",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "pillow": "13.0.0",
+        "cuda": "13.0",
+        "cudnn": 92801,
+        "torch_threads": 1
+      },
+      "validation_selection": {
+        "epoch": 45,
+        "train_loss": 0.058294391225297254,
+        "train_accuracy": 0.9809971393543114,
+        "validation_loss": 0.0802870800218764,
+        "validation_accuracy": 0.9779411764705882,
+        "seconds": 46.04390412099929
+      },
+      "pretrained_weights": {
+        "version": "Inception_V3_Weights.IMAGENET1K_V1",
+        "url": "https://download.pytorch.org/models/inception_v3_google-0cc3c7bd.pth",
+        "sha256": "0cc3c7bd75056d25e46cba549dc184522069b81e9787eff6df84f397bd52a5ef"
+      },
+      "classifier": {
+        "method": "E2 CPU reconstruction",
+        "sha256": {
+          "weight": "f1b272bbb147ba68705c82e0b5911495e4f31e2cb10979dc43f7420f2a864d98",
+          "bias": "82cdefcb5a6d299812e7936f725e87a24b390e6e6dc831e7e74ccae722eb9486"
+        }
+      },
+      "source_sha256": {
+        "data/hep2_dataset.py": "f35a7e7bb533a4c5c9655caa3ea96e28a8f2fa91d3465955772536194f3c70dc",
+        "data/inception_v3_split.py": "34df4ed7af329b5f0230d5364064bacc0ce26ed61a29566f80feb8f70f67c69f",
+        "models/inception_v3.py": "bc2cb06eb26805aa6902d21f1068a23c8d317ef45f4a3a28763c878475b982dc",
+        "optimizers/optimizer_factory.py": "d4589f2de6f790e21184c2c75ec2cc4deb218da658b05b548b92779f0fe3468f",
+        "optimizers/sgd.py": "3bccc37847b95e0d97917617f089b678df0893982040bb8816d1952379442a84",
+        "preprocessing/__init__.py": "40c1999bb63e38e72a48e18478d8c019b6234a5bb078be60790cf55a57818126",
+        "preprocessing/contrast_expansion.py": "5c3c699f715d0446993e69cae02eef63163ba73d95618083fd2b0689e969329f",
+        "preprocessing/histogram_equalization.py": "0344ba6cb7a56da45915631993ecdd43c9a15f03ed068a9fe3023dca0d6678ac",
+        "training/inception_v3_v2_checkpoints.py": "c1f2d87edf1403768fb871c875b05f295fadf91508a96f6294f0211d1842b4aa",
+        "training/inception_v3_v2_immutable.py": "6bab1418484d9e0ca7243537d2519726560ad59bbfc79cdd6f609cf97021e66b",
+        "training/inception_v3_v2_paths.py": "de03fc6ae51cde67793a8504c4e765eee547d96e01095a82ed90ef076d50edef",
+        "training/reproducibility.py": "db842ab3f89534c5f4db60c58482036e726de7a2cd4a23938364592b7b7f2c6a",
+        "training/train_inception_v3_v2.py": "2dd4fe41cc1683a9d2a4c4a02691757c35d3b39f24dc2e8c4407b64af7270758",
+        "training/inception_v3_e3_protocol.py": "00c65e5697cfd39ac65df3f8931b0b7dd51f7935aafd7d5175278c9433da864a",
+        "training/train_inception_v3_e3.py": "94fa68c8e2952434f23403a79ba7943091d1c5fd963b3bb908573f4d730fea38"
+      }
+    }
+  ]
+}

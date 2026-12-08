@@ -20,6 +20,11 @@ results/*.pth
 results/inception_v3/60_epochs/checkpoints/
 results/inception_v3/60_epochs/models/
 results/inception_v3/60_epochs/logs/
+results/inception_v3/transfer_learning/**/checkpoints/
+results/inception_v3/transfer_learning/**/models/
+results/inception_v3/transfer_learning/**/*.pth
+results/inception_v3/transfer_learning/**/*.pt
+results/inception_v3/transfer_learning/**/*.zip
 
 # Logs e arquivos do sistema operacional
 *.log
