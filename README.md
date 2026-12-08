@@ -85,8 +85,8 @@ As três edições avaliam os mesmos seis cenários, combinando imagens originai
 
 | Edição | Treinamento | Resultados |
 |---|---|---|
-| E1 | 30 épocas com pesos aleatórios | [Tabelas da E1](docs/tabelas_apresentacao_inception_v3.md) |
-| E2 | 60 épocas com pesos aleatórios e divisão auditada de treino, validação e teste | [Relatório da E2](docs/inception_v3_60epochs.md) · [Tabelas da E2](docs/tabelas_apresentacao_inception_v3_v2.md) |
+| E1 | 30 épocas com pesos aleatórios, sem partição de validação | [Relatório da E1](docs/descobertas_inception_v3_artigo.md) · [Tabelas da E1](docs/tabelas_apresentacao_inception_v3.md) |
+| E2 | 60 épocas com pesos aleatórios e divisão auditada de treino, validação e teste | [Relatório da E2](docs/inception_v3_60epochs.md) · [Tabelas da E2](docs/tabelas_apresentacao_inception_v3_e2.md) |
 | E3 | 60 épocas com pesos ImageNet, usando a divisão e o protocolo de treino da E2 | [Relatório da E3](docs/inception_v3_transfer_learning.md) · [Tabelas da E3](docs/tabelas_apresentacao_inception_v3_e3.md) |
 
 Na época 60, a acurácia média dos seis cenários passou de **93,13% na E2 para 96,69% na E3**. O F1 macro passou de **93,32% para 96,43%**. Essa comparação usa as estatísticas originais de BatchNorm. O notebook da E3 abre em modo de consulta e apresenta os resultados já versionados, sem precisar de GPU ou Google Drive. [Notebook da E3](treinamento_inception_v3_transfer_learning_colab.ipynb) · [Artefatos científicos](results/inception_v3/transfer_learning/README.md)

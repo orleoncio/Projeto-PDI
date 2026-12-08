@@ -30,7 +30,7 @@ SOURCES = (
     "training/inception_v3_v2_paths.py", "training/inception_v3_v2_checkpoints.py",
     "training/inception_v3_v2_immutable.py", "training/train_inception_v3_v2.py", "training/reproducibility.py",
     "docs/inception_v3_transfer_learning.md", "docs/tabelas_apresentacao_inception_v3_e3.md",
-    "docs/inception_v3_60epochs.md", "docs/tabelas_apresentacao_inception_v3_v2.md",
+    "docs/inception_v3_60epochs.md", "docs/tabelas_apresentacao_inception_v3_e2.md",
     "results/inception_v3/transfer_learning/README.md",
 )
 
