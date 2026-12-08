@@ -18,7 +18,7 @@ A E3 superou a E2 em cinco dos seis cenários e o artigo em três dos seis na é
 
 ## Época 30 e melhor época pela validação
 
-As duas primeiras colunas de resultados usam a época fixa 30. Nas duas últimas, o número antes dos parênteses identifica a época escolhida pela validação, seguido de **acurácia / F1 macro de teste**. A escolha usa maior acurácia de validação, menor loss e primeira época como desempates. [Comparações por checkpoint](../results/inception_v3/transfer_learning/e3-60epochs/metrics/comparisons.csv)
+As duas primeiras colunas mostram checkpoints da época 30 de treinos planejados para 60 épocas. Nas duas últimas, o número antes dos parênteses identifica a época escolhida pela validação em cada edição, seguido de **acurácia / F1 macro de teste**. A escolha usa maior acurácia de validação, menor loss e primeira época como desempates. [Comparações por checkpoint](../results/inception_v3/transfer_learning/e3-60epochs/metrics/comparisons.csv)
 
 | Cenário | E2 · época 30 | E3 · época 30 | E2 · melhor época | E3 · melhor época |
 |---|---:|---:|---:|---:|
@@ -31,11 +31,11 @@ As duas primeiras colunas de resultados usam a época fixa 30. Nas duas últimas
 
 ## Referências históricas de BatchNorm
 
-A tabela abaixo reúne somente os resultados recalibrados publicados da E1 e da E2, em **acurácia / F1 macro de teste**. O relatório da E3 contém apenas os resultados com a BatchNorm original. [Histórico da E1](tabelas_apresentacao_inception_v3.md) · [Histórico da E2](tabelas_apresentacao_inception_v3_v2.md)
+A tabela abaixo reúne somente os resultados recalibrados publicados da E1 e da E2, em **acurácia / F1 macro de teste**. O relatório da E3 contém apenas os resultados com a BatchNorm original. [Histórico da E1](tabelas_apresentacao_inception_v3.md) · [Histórico da E2](tabelas_apresentacao_inception_v3_e2.md)
 
 | Cenário | E1 · época 30 recalibrada | E2 · época 60 recalibrada |
 |---|---:|---:|
-| Original + SGD | 93,13 / 93,05 | 94,71 / 94,66 |
+| Original + SGD | 93,12 / 93,05 | 94,71 / 94,66 |
 | Original + Adam | 96,03 / 95,82 | 97,50 / 97,36 |
 | Expansão de contraste + SGD | 93,31 / 93,23 | 94,56 / 94,69 |
 | Expansão de contraste + Adam | 95,66 / 95,60 | 96,65 / 96,52 |
