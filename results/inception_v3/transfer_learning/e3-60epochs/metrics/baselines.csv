@@ -1,0 +1,13 @@
+preprocessing,optimizer,role,variant,test_accuracy,test_precision_macro,test_recall_macro,test_f1_macro,source
+none,sgd,V1_epoch_30,original,0.9268000000000001,0.9329999999999999,0.9218000000000001,0.9269,E1
+none,adam,V1_epoch_30,original,0.95,0.9519,0.9458,0.948,E1
+contrast_expansion,sgd,V1_epoch_30,original,0.9096,0.9240999999999999,0.9140999999999999,0.9137000000000001,E1
+contrast_expansion,adam,V1_epoch_30,original,0.9386,0.9401999999999999,0.9434,0.9397,E1
+histogram_equalization,sgd,V1_epoch_30,original,0.5835,0.7223,0.6164000000000001,0.5861,E1
+histogram_equalization,adam,V1_epoch_30,original,0.9081,0.9115000000000001,0.8996999999999999,0.9042,E1
+none,sgd,article_table_3,published,0.9783,0.9715,0.9779000000000001,0.9745,Artigo
+none,adam,article_table_3,published,0.9754,0.9764,0.9728,0.9745,Artigo
+contrast_expansion,sgd,article_table_3,published,0.9654,0.9643999999999999,0.9616,0.9627,Artigo
+contrast_expansion,adam,article_table_3,published,0.9665,0.9666,0.9612999999999999,0.9638,Artigo
+histogram_equalization,sgd,article_table_3,published,0.9529000000000001,0.9479000000000001,0.9514,0.9495,Artigo
+histogram_equalization,adam,article_table_3,published,0.9504,0.9436,0.9497,0.9464,Artigo
