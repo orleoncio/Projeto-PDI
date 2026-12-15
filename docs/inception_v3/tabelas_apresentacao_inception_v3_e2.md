@@ -1,10 +1,10 @@
 # Tabelas para apresentação · Inception V3 E2
 
-O grupo `v2-60epochs` contém seis cenários. As porcentagens abaixo vêm dos arquivos de avaliação final. Os valores foram arredondados apenas para exibição. [Resumo](../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/summary.csv) · [Relatório científico](inception_v3_60epochs.md)
+O grupo `v2-60epochs` contém seis cenários. As porcentagens abaixo vêm dos arquivos de avaliação final. Os valores foram arredondados apenas para exibição. [Resumo](../../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/summary.csv) · [Relatório científico](inception_v3_60epochs.md)
 
 ## Artigo × E1 × E2
 
-A tabela mostra acurácia de teste. E1 e E2 usam as estatísticas de BatchNorm dos checkpoints originais. A coluna do artigo segue a Tabela 3. A E1 treinou por 30 épocas, sem partição de validação, e a E2 treinou por 60 épocas com divisão auditada. Os resultados da E2 na época 60 com BatchNorm original servem como referência para a comparação com a E3. [Dados de referência](../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/baselines.csv) · [Artigo](https://doi.org/10.22456/2175-2745.143545) · [Comparação com a E3](tabelas_apresentacao_inception_v3_e3.md)
+A tabela mostra acurácia de teste. E1 e E2 usam as estatísticas de BatchNorm dos checkpoints originais. A coluna do artigo segue a Tabela 3. A E1 treinou por 30 épocas, sem partição de validação, e a E2 treinou por 60 épocas com divisão auditada. Os resultados da E2 na época 60 com BatchNorm original servem como referência para a comparação com a E3. [Dados de referência](../../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/baselines.csv) · [Artigo](https://doi.org/10.22456/2175-2745.143545) · [Comparação com a E3](tabelas_apresentacao_inception_v3_e3.md)
 
 | Cenário | Artigo | E1 · 30 épocas | E2 · Época 60 |
 | --- | ---: | ---: | ---: |
@@ -17,7 +17,7 @@ A tabela mostra acurácia de teste. E1 e E2 usam as estatísticas de BatchNorm d
 
 ## Comparação das épocas 30 e 60 dentro da E2
 
-Acurácia de teste, com deltas calculados a partir dos valores integrais. [Contrastes de todos os indicadores](../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/comparisons.csv)
+Acurácia de teste, com deltas calculados a partir dos valores integrais. [Contrastes de todos os indicadores](../../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/comparisons.csv)
 
 | Cenário | 30 · Original | 60 · Original | Δ original (p.p.) | 30 · Recalibrada | 60 · Recalibrada | Δ recalibrada (p.p.) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -60,7 +60,7 @@ Diferença de acurácia de teste da variante recalibrada em relação à origina
 
 ## Modelos escolhidos pela validação
 
-A coluna de validação registra o critério de escolha da variante. Os quatro indicadores finais vêm do conjunto de teste. [Seleção congelada](../results/inception_v3/60_epochs/configs/evaluation--v2-60epochs/selection.json)
+A coluna de validação registra o critério de escolha da variante. Os quatro indicadores finais vêm do conjunto de teste. [Seleção congelada](../../results/inception_v3/60_epochs/configs/evaluation--v2-60epochs/selection.json)
 
 | Cenário | Época | BatchNorm | Acurácia de validação | Acurácia de teste | Precisão macro de teste | Recall macro de teste | F1 macro de teste |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
@@ -86,7 +86,7 @@ Os gaps usam a acurácia de treino medida em avaliação determinística. O temp
 
 ## Fatorial 2²
 
-Contribuições relativas para a variação da acurácia de teste. I compara original e contraste, e II compara equalização e contraste. [Coeficientes, efeitos e contribuições das 18 combinações](../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/factorial.csv)
+Contribuições relativas para a variação da acurácia de teste. I compara original e contraste, e II compara equalização e contraste. [Coeficientes, efeitos e contribuições das 18 combinações](../../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/factorial.csv)
 
 | Experimento | Fonte | Otimizador | Pré-processamento | Interação |
 | --- | --- | ---: | ---: | ---: |
@@ -99,13 +99,13 @@ Contribuições relativas para a variação da acurácia de teste. I compara ori
 
 ## Curvas e matrizes de confusão
 
-As matrizes PNG mostram o teste da variante escolhida pela validação. Há matrizes 6 × 6 para as três partições em todas as 36 linhas. [Matrizes completas e métricas por classe](../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/details.json)
+As matrizes PNG mostram o teste da variante escolhida pela validação. Há matrizes 6 × 6 para as três partições em todas as 36 linhas. [Matrizes completas e métricas por classe](../../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/details.json)
 
 | Cenário | Histórico | Curvas | Matriz de teste |
 | --- | --- | --- | --- |
-| Original + SGD | [CSV](../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/none--sgd--history.csv) | [PNG](../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/none--sgd--curves.png) | [PNG](../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/none--sgd--confusion.png) |
-| Original + Adam | [CSV](../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/none--adam--history.csv) | [PNG](../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/none--adam--curves.png) | [PNG](../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/none--adam--confusion.png) |
-| Expansão de contraste + SGD | [CSV](../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/contrast_expansion--sgd--history.csv) | [PNG](../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/contrast_expansion--sgd--curves.png) | [PNG](../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/contrast_expansion--sgd--confusion.png) |
-| Expansão de contraste + Adam | [CSV](../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/contrast_expansion--adam--history.csv) | [PNG](../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/contrast_expansion--adam--curves.png) | [PNG](../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/contrast_expansion--adam--confusion.png) |
-| Equalização de histograma + SGD | [CSV](../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/histogram_equalization--sgd--history.csv) | [PNG](../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/histogram_equalization--sgd--curves.png) | [PNG](../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/histogram_equalization--sgd--confusion.png) |
-| Equalização de histograma + Adam | [CSV](../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/histogram_equalization--adam--history.csv) | [PNG](../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/histogram_equalization--adam--curves.png) | [PNG](../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/histogram_equalization--adam--confusion.png) |
+| Original + SGD | [CSV](../../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/none--sgd--history.csv) | [PNG](../../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/none--sgd--curves.png) | [PNG](../../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/none--sgd--confusion.png) |
+| Original + Adam | [CSV](../../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/none--adam--history.csv) | [PNG](../../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/none--adam--curves.png) | [PNG](../../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/none--adam--confusion.png) |
+| Expansão de contraste + SGD | [CSV](../../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/contrast_expansion--sgd--history.csv) | [PNG](../../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/contrast_expansion--sgd--curves.png) | [PNG](../../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/contrast_expansion--sgd--confusion.png) |
+| Expansão de contraste + Adam | [CSV](../../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/contrast_expansion--adam--history.csv) | [PNG](../../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/contrast_expansion--adam--curves.png) | [PNG](../../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/contrast_expansion--adam--confusion.png) |
+| Equalização de histograma + SGD | [CSV](../../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/histogram_equalization--sgd--history.csv) | [PNG](../../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/histogram_equalization--sgd--curves.png) | [PNG](../../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/histogram_equalization--sgd--confusion.png) |
+| Equalização de histograma + Adam | [CSV](../../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/histogram_equalization--adam--history.csv) | [PNG](../../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/histogram_equalization--adam--curves.png) | [PNG](../../results/inception_v3/60_epochs/figures/evaluation--v2-60epochs/histogram_equalization--adam--confusion.png) |

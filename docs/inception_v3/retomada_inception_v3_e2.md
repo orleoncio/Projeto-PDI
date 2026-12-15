@@ -2,7 +2,7 @@
 
 ## Estado da entrega
 
-Os seis cenários de 60 épocas e a avaliação final do grupo `v2-60epochs` foram concluídos. O notebook abre em modo `report` e lê a divisão e a tabela final no repositório. [Notebook E2](../treinamento_inception_v3_60epochs_colab.ipynb) · [Resultados finais](../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/summary.csv)
+Os seis cenários de 60 épocas e a avaliação final do grupo `v2-60epochs` foram concluídos. O notebook abre em modo `report` e lê a divisão e a tabela final no repositório. [Notebook E2](../../notebooks/treinamento_inception_v3_60epochs_colab.ipynb) · [Resultados finais](../../results/inception_v3/60_epochs/metrics/evaluation--v2-60epochs/summary.csv)
 
 O teste curto `preflight-v2` passou em CUDA e confirmou a retomada da época 1 para a 2 no Drive. Durante o treino oficial de Original + SGD, falhas na rotação exigiram recuperar as épocas 34 e 37. O código corrigido foi usado da época 38 em diante e nos outros cinco cenários. [Procedência e recuperação](inception_v3_60epochs.md#recuperação-e-procedência)
 

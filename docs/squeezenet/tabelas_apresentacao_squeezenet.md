@@ -1,6 +1,6 @@
 # Tabelas para Apresentação — SqueezeNet
 
-Este documento reúne as duas séries completas e totalmente separadas: treinamento **do zero (*scratch*)** no [notebook scratch](<../treinamento_squeezenet_colab.ipynb>) e fine-tuning **ImageNet** no [notebook ImageNet](<../treinamento_squeezenet_imagenet_colab.ipynb>). Nenhuma análise fatorial mistura inicializações.
+Este documento reúne as duas séries completas e totalmente separadas: treinamento **do zero (*scratch*)** no [notebook scratch](<../../notebooks/treinamento_squeezenet_colab.ipynb>) e fine-tuning **ImageNet** no [notebook ImageNet](<../../notebooks/treinamento_squeezenet_imagenet_colab.ipynb>). Nenhuma análise fatorial mistura inicializações.
 
 ---
 
