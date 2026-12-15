@@ -16,7 +16,7 @@ from training.inception_v3_e3_protocol import (
 )
 
 
-NOTEBOOK = "treinamento_inception_v3_transfer_learning_colab.ipynb"
+NOTEBOOK = "notebooks/treinamento_inception_v3_transfer_learning_colab.ipynb"
 SOURCES = (
     NOTEBOOK, "scripts/package_inception_v3_e3.py",
     "data/__init__.py", "data/hep2_dataset.py", "data/inception_v3_split.py",
@@ -29,8 +29,8 @@ SOURCES = (
     "training/evaluate_inception_v3_v2.py", "training/inception_v3_v2_report.py",
     "training/inception_v3_v2_paths.py", "training/inception_v3_v2_checkpoints.py",
     "training/inception_v3_v2_immutable.py", "training/train_inception_v3_v2.py", "training/reproducibility.py",
-    "docs/inception_v3_transfer_learning.md", "docs/tabelas_apresentacao_inception_v3_e3.md",
-    "docs/inception_v3_60epochs.md", "docs/tabelas_apresentacao_inception_v3_e2.md",
+    "docs/inception_v3/inception_v3_transfer_learning.md", "docs/inception_v3/tabelas_apresentacao_inception_v3_e3.md",
+    "docs/inception_v3/inception_v3_60epochs.md", "docs/inception_v3/tabelas_apresentacao_inception_v3_e2.md",
     "results/inception_v3/transfer_learning/README.md",
 )
 
