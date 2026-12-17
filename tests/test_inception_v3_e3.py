@@ -121,7 +121,7 @@ class EvaluationGateTest(unittest.TestCase):
 
 class NotebookAndReportTest(unittest.TestCase):
     def test_default_report_with_plain_python_and_all_scenario_guards(self):
-        path = REPOSITORY_ROOT / "treinamento_inception_v3_transfer_learning_colab.ipynb"
+        path = REPOSITORY_ROOT / "notebooks" / "treinamento_inception_v3_transfer_learning_colab.ipynb"
         portable = portable_notebook(path)
         cells = json.loads(portable)["cells"]
         self.assertEqual(len(cells), 15)

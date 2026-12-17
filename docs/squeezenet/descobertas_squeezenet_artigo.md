@@ -2,8 +2,8 @@
 
 Este relatório apresenta duas séries **completas e totalmente separadas**, sem misturar inicializações em nenhum fatorial:
 
-1. **Série 1 — SqueezeNet treinada do zero (`weights=None`, *scratch*):** todas as seis condições partem de inicialização aleatória ([treinamento_squeezenet_colab.ipynb](<../treinamento_squeezenet_colab.ipynb>)).
-2. **Série 2 — SqueezeNet pré-treinada no ImageNet (`--pretrained`):** todas as seis condições partem de pesos ImageNet ([treinamento_squeezenet_imagenet_colab.ipynb](<../treinamento_squeezenet_imagenet_colab.ipynb>)).
+1. **Série 1 — SqueezeNet treinada do zero (`weights=None`, *scratch*):** todas as seis condições partem de inicialização aleatória ([treinamento_squeezenet_colab.ipynb](<../../notebooks/treinamento_squeezenet_colab.ipynb>)).
+2. **Série 2 — SqueezeNet pré-treinada no ImageNet (`--pretrained`):** todas as seis condições partem de pesos ImageNet ([treinamento_squeezenet_imagenet_colab.ipynb](<../../notebooks/treinamento_squeezenet_imagenet_colab.ipynb>)).
 
 A comparação com o artigo usa as Tabelas 3, 6 e 7 de *Preprocessing and Optimizer Impact on Image-Based Autoimmune Disease Diagnosis*.
 
@@ -104,4 +104,4 @@ Com todas as células pré-treinadas no ImageNet, o Exp. 2 atinge **69,41% / 18,
 
 - Cada série usa uma única seed (`99`), portanto as participações fatoriais são descritivas e não fornecem intervalos de confiança.
 - Em ambas as séries, **SGD supera Adam em todos os pré-processamentos** e o **otimizador é o fator dominante** tanto no Experimento 1 quanto no Experimento 2, em concordância com o artigo.
-- Os registros completos das execuções estão em [resultados.csv](<../results/squeezenet_calibracao_artigo/resultados.csv>) e as tabelas resumidas para apresentação estão em [tabelas_apresentacao_squeezenet.md](./tabelas_apresentacao_squeezenet.md).
+- Os registros completos das execuções estão em [resultados.csv](<../../results/squeezenet_calibracao_artigo/resultados.csv>) e as tabelas resumidas para apresentação estão em [tabelas_apresentacao_squeezenet.md](./tabelas_apresentacao_squeezenet.md).

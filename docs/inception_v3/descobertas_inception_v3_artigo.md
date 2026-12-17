@@ -2,7 +2,7 @@
 
 ## 1. Objetivo
 
-A primeira edição avalia a influência do pré-processamento e do otimizador na classificação de imagens HEp-2. Os seis modelos partiram de pesos aleatórios e foram avaliados na última época. [Artigo de referência](https://doi.org/10.22456/2175-2745.143545) · [Notebook da E1](../treinamento_inception_v3_colab.ipynb)
+A primeira edição avalia a influência do pré-processamento e do otimizador na classificação de imagens HEp-2. Os seis modelos partiram de pesos aleatórios e foram avaliados na última época. [Artigo de referência](https://doi.org/10.22456/2175-2745.143545) · [Notebook da E1](../../notebooks/treinamento_inception_v3_colab.ipynb)
 
 ## 2. Metodologia
 
@@ -34,7 +34,7 @@ condições de pré-processamento e dois otimizadores.
 
 ## 3. Resultados experimentais
 
-A tabela compara o teste dos pesos da época 30 com o teste dos mesmos pesos após recalibrar a BatchNorm. Os ganhos são expressos em pontos percentuais. [Métricas da avaliação](../results/inception_v3/30_epochs/metrics/inception_v3_batchnorm_full_comparison.csv)
+A tabela compara o teste dos pesos da época 30 com o teste dos mesmos pesos após recalibrar a BatchNorm. Os ganhos são expressos em pontos percentuais. [Métricas da avaliação](../../results/inception_v3/30_epochs/metrics/inception_v3_batchnorm_full_comparison.csv)
 
 | Cenário | Acurácia original (%) | Acurácia recalibrada (%) | Δ acurácia (pp) | F1 macro original (%) | F1 macro recalibrado (%) |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -61,7 +61,7 @@ Foram recalibradas as estatísticas acumuladas das
 imagens de treinamento, sem data augmentation,
 retropropagação ou atualização dos parâmetros treináveis.
 
-A acurácia de teste subiu de 58,3456% para 91,6544%, com ganho de 33,31 pontos percentuais calculado a partir do diagnóstico. A tabela comparativa apresenta 33,30 pontos percentuais porque seu CSV usa 58,35% como acurácia original de referência. [Diagnóstico da BatchNorm](../results/inception_v3/30_epochs/metrics/inception_v3_batchnorm_diagnostic.csv)
+A acurácia de teste subiu de 58,3456% para 91,6544%, com ganho de 33,31 pontos percentuais calculado a partir do diagnóstico. A tabela comparativa apresenta 33,30 pontos percentuais porque seu CSV usa 58,35% como acurácia original de referência. [Diagnóstico da BatchNorm](../../results/inception_v3/30_epochs/metrics/inception_v3_batchnorm_diagnostic.csv)
 
 O procedimento foi posteriormente aplicado aos seis
 modelos. Todos apresentaram melhoria na acurácia
@@ -94,7 +94,7 @@ O fator A compara SGD e Adam. O fator B compara os pré-processamentos, e AB é 
 - Experimento I: Original x Expansão de contraste.
 - Experimento II: Equalização x Expansão de contraste.
 
-As contribuições percentuais usam a acurácia de teste de cada tratamento. A tabela distingue o artigo e as duas avaliações da E1. [Resumo fatorial da E1](../results/inception_v3/30_epochs/metrics/inception_v3_factorial_summary.csv)
+As contribuições percentuais usam a acurácia de teste de cada tratamento. A tabela distingue o artigo e as duas avaliações da E1. [Resumo fatorial da E1](../../results/inception_v3/30_epochs/metrics/inception_v3_factorial_summary.csv)
 
 | Fonte | Experimento | Otimizador A (%) | Pré-processamento B (%) | Interação AB (%) |
 | --- | ---: | ---: | ---: | ---: |
@@ -159,6 +159,6 @@ Lima et al. (2025). *Preprocessing and Optimizer Impact on Image-Based Autoimmun
 
 ## 11. Arquivos experimentais
 
-[Resultados, configurações e gráficos](../results/inception_v3/30_epochs/)
+[Resultados, configurações e gráficos](../../results/inception_v3/30_epochs/)
 
 Os pesos e checkpoints permanecem armazenados no Google Drive.

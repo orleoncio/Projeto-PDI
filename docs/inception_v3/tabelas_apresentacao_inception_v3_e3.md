@@ -2,7 +2,7 @@
 
 ## Artigo, E1, E2 e E3
 
-Cada célula mostra **acurácia / F1** em porcentagem. Para E1, E2 e E3, o F1 é macro e os modelos usam as estatísticas de BatchNorm do checkpoint original. A coluna do artigo reproduz o F1 publicado na Tabela 3. Os deltas em pontos percentuais usam os valores anteriores ao arredondamento. [Artigo de referência](https://seer.ufrgs.br/rita/article/download/143545/94886/649352) · [Métricas da rodada](../results/inception_v3/transfer_learning/e3-60epochs/metrics/summary.csv)
+Cada célula mostra **acurácia / F1** em porcentagem. Para E1, E2 e E3, o F1 é macro e os modelos usam as estatísticas de BatchNorm do checkpoint original. A coluna do artigo reproduz o F1 publicado na Tabela 3. Os deltas em pontos percentuais usam os valores anteriores ao arredondamento. [Artigo de referência](https://seer.ufrgs.br/rita/article/download/143545/94886/649352) · [Métricas da rodada](../../results/inception_v3/transfer_learning/e3-60epochs/metrics/summary.csv)
 
 | Cenário | Artigo | E1 · 30 épocas | E2 · 60 épocas | E3 · 60 épocas ImageNet | Δ acurácia E3 − E2 | Δ F1 E3 − E2 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -18,7 +18,7 @@ A E3 superou a E2 em cinco dos seis cenários e o artigo em três dos seis na é
 
 ## Época 30 e melhor época pela validação
 
-As duas primeiras colunas mostram checkpoints da época 30 de treinos planejados para 60 épocas. Nas duas últimas, o número antes dos parênteses identifica a época escolhida pela validação em cada edição, seguido de **acurácia / F1 macro de teste**. A escolha usa maior acurácia de validação, menor loss e primeira época como desempates. [Comparações por checkpoint](../results/inception_v3/transfer_learning/e3-60epochs/metrics/comparisons.csv)
+As duas primeiras colunas mostram checkpoints da época 30 de treinos planejados para 60 épocas. Nas duas últimas, o número antes dos parênteses identifica a época escolhida pela validação em cada edição, seguido de **acurácia / F1 macro de teste**. A escolha usa maior acurácia de validação, menor loss e primeira época como desempates. [Comparações por checkpoint](../../results/inception_v3/transfer_learning/e3-60epochs/metrics/comparisons.csv)
 
 | Cenário | E2 · época 30 | E3 · época 30 | E2 · melhor época | E3 · melhor época |
 |---|---:|---:|---:|---:|
@@ -53,7 +53,7 @@ Os fatoriais 2² usam os fatores A e B por edição. Os fatoriais 2³ acrescenta
 | B · Pré-processamento, experimento II | Equalização de histograma | Expansão de contraste |
 | C · Inicialização | Aleatória (E2) | ImageNet (E3) |
 
-O coeficiente de cada termo é a média das respostas em porcentagem multiplicadas pelo produto dos sinais dos fatores do termo. O efeito é duas vezes o coeficiente. A contribuição percentual divide o quadrado do coeficiente pela soma dos quadrados dos termos. Os 52 termos auditados incluem os efeitos principais e as interações das duas épocas. [Dados completos dos fatoriais](../results/inception_v3/transfer_learning/e3-60epochs/metrics/factorial.csv)
+O coeficiente de cada termo é a média das respostas em porcentagem multiplicadas pelo produto dos sinais dos fatores do termo. O efeito é duas vezes o coeficiente. A contribuição percentual divide o quadrado do coeficiente pela soma dos quadrados dos termos. Os 52 termos auditados incluem os efeitos principais e as interações das duas épocas. [Dados completos dos fatoriais](../../results/inception_v3/transfer_learning/e3-60epochs/metrics/factorial.csv)
 
 **Fatorial 2² na época 60.** Cada célula traz efeito em pp e contribuição em porcentagem.
 

@@ -14,16 +14,26 @@ O diagnóstico baseado em imagens médicas utilizando aprendizado de máquina e 
 ## Estrutura do Repositório
 
 ```text
-├── data/           # Datasets utilizados nos experimentos
-├── src/            # Código-fonte principal (pré-processamento, modelos, treino)
-└── README.md       # Documentação do repositório
+├── data/            # Carregamento e divisão do dataset HEp-2
+├── dataset/         # Imagens e CSVs de treino/teste
+├── docs/            # Documentação, relatórios, tabelas, referências e diagramas
+├── models/          # Arquiteturas CNN (VGG-16, SqueezeNet, Inception V3, ResNet-50)
+├── notebooks/       # Notebooks Google Colab para treino e análise
+├── optimizers/      # Fábrica e configurações de otimizadores (SGD, Adam)
+├── preprocessing/   # Técnicas de pré-processamento (contraste, equalização)
+├── results/         # Checkpoints, métricas, figuras e relatórios gerados
+├── scripts/         # Scripts utilitários (empacotamento, etc.)
+├── tests/           # Testes automatizados
+├── training/        # Loops de treino, avaliação e protocolos
+├── main*.py         # Scripts CLI de entrada para treino/avaliação na raiz
+└── README.md        # Documentação principal do repositório
 ```
 
 ## Treinamento e Replicação da VGG-16
 
 A [VGG-16](models/vgg16.py) (Simonyan & Zisserman, 2014) está disponível em `models/vgg16.py`, configurada com as 16 camadas com pesos treináveis (13 convolucionais com filtros 3x3 e 3 totalmente conectadas) ajustadas para as 6 classes de células HEp-2 e sem pesos pré-treinados (`weights=None`), em total conformidade com a metodologia do artigo.
 
-O treinamento e a avaliação podem ser executados via terminal ou no Google Colab (`treinamento_vgg16_colab.ipynb`):
+O treinamento e a avaliação podem ser executados via terminal ou no Google Colab ([treinamento_vgg16_colab.ipynb](notebooks/treinamento_vgg16_colab.ipynb)):
 
 ```bash
 # Treinamento com SGD (Imagem Original)
@@ -46,11 +56,11 @@ python main_vgg16.py --optimizer adam --epochs 30 --batch-size 32
 | **ADAM** | **Precision** | 3.33% | **3.62%** | +0.29% | |
 | **ADAM** | **Recall** | 16.67% | **16.67%** | **0.00%** | Predição de classe única ($1/6 = 16.67\%$) |
 
-> 📄 Para uma análise aprofundada sobre a dinâmica do treinamento, a influência do otimizador e o impacto de *Transfer Learning*, consulte o [Relatório Técnico da VGG-16](docs/descobertas_vgg16_artigo.md).
+> 📄 Para uma análise aprofundada sobre a dinâmica do treinamento, a influência do otimizador e o impacto de *Transfer Learning*, consulte o [Relatório Técnico da VGG-16](docs/vgg16/descobertas_vgg16_artigo.md).
 
 ## Treinamento da SqueezeNet
 
-A [SqueezeNet 1.0 e 1.1 do torchvision](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.squeezenet1_0.html) está disponível em `models/squeezenet.py`, com seis classes e sem pesos pré-treinados (padrão `1.0`, conforme o artigo). O treinamento reutiliza o dataset (removendo a duplicata `0.png` entre treino e teste), o otimizador e o laço de treino compartilhados, seguindo o [guia de uso das CNNs](guia_uso_cnns.md).
+A [SqueezeNet 1.0 e 1.1 do torchvision](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.squeezenet1_0.html) está disponível em `models/squeezenet.py`, com seis classes e sem pesos pré-treinados (padrão `1.0`, conforme o artigo). O treinamento reutiliza o dataset (removendo a duplicata `0.png` entre treino e teste), o otimizador e o laço de treino compartilhados, seguindo o [guia de uso das CNNs](docs/guia_uso_cnns.md).
 
 Na raiz do projeto, compare Adam e SGD nos três cenários mantendo um desenho fatorial 2² controlado (mesmos hiperparâmetros por otimizador, `CosineAnnealingLR` no SGD e `--normalize` para padronização por canal):
 
@@ -77,7 +87,7 @@ Os checkpoints incluem a versão, a taxa, o weight decay, a fração de validaç
 
 O script seleciona GPU quando disponível, imprime accuracy, precision, recall e F1-score no conjunto de teste e salva cada checkpoint na pasta `results/`. `contrast_expansion` aplica o aumento de contraste já implementado no projeto (fator 1.5). Também aceita `--eval-only` para avaliar um checkpoint existente.
 
-No Colab, ative a GPU, disponibilize o projeto e o dataset, entre na raiz do projeto e execute os comandos com `!python -u`. O notebook com as seis execuções e a célula de análise fatorial 2² está em [treinamento_squeezenet_colab.ipynb](treinamento_squeezenet_colab.ipynb); os resultados medidos e o diagnóstico técnico estão em [descobertas_squeezenet_artigo.md](docs/descobertas_squeezenet_artigo.md) e [tabelas_apresentacao_squeezenet.md](docs/tabelas_apresentacao_squeezenet.md).
+No Colab, ative a GPU, disponibilize o projeto e o dataset, entre na raiz do projeto e execute os comandos com `!python -u`. O notebook com as seis execuções e a célula de análise fatorial 2² está em [treinamento_squeezenet_colab.ipynb](notebooks/treinamento_squeezenet_colab.ipynb); os resultados medidos e o diagnóstico técnico estão em [descobertas_squeezenet_artigo.md](docs/squeezenet/descobertas_squeezenet_artigo.md) e [tabelas_apresentacao_squeezenet.md](docs/squeezenet/tabelas_apresentacao_squeezenet.md).
 
 ## Inception V3
 
@@ -85,11 +95,11 @@ As três edições avaliam os mesmos seis cenários, combinando imagens originai
 
 | Edição | Treinamento | Resultados |
 |---|---|---|
-| E1 | 30 épocas com pesos aleatórios, sem partição de validação | [Relatório da E1](docs/descobertas_inception_v3_artigo.md) · [Tabelas da E1](docs/tabelas_apresentacao_inception_v3.md) |
-| E2 | 60 épocas com pesos aleatórios e divisão auditada de treino, validação e teste | [Relatório da E2](docs/inception_v3_60epochs.md) · [Tabelas da E2](docs/tabelas_apresentacao_inception_v3_e2.md) |
-| E3 | 60 épocas com pesos ImageNet, usando a divisão e o protocolo de treino da E2 | [Relatório da E3](docs/inception_v3_transfer_learning.md) · [Tabelas da E3](docs/tabelas_apresentacao_inception_v3_e3.md) |
+| E1 | 30 épocas com pesos aleatórios, sem partição de validação | [Relatório da E1](docs/inception_v3/descobertas_inception_v3_artigo.md) · [Tabelas da E1](docs/inception_v3/tabelas_apresentacao_inception_v3.md) |
+| E2 | 60 épocas com pesos aleatórios e divisão auditada de treino, validação e teste | [Relatório da E2](docs/inception_v3/inception_v3_60epochs.md) · [Tabelas da E2](docs/inception_v3/tabelas_apresentacao_inception_v3_e2.md) |
+| E3 | 60 épocas com pesos ImageNet, usando a divisão e o protocolo de treino da E2 | [Relatório da E3](docs/inception_v3/inception_v3_transfer_learning.md) · [Tabelas da E3](docs/inception_v3/tabelas_apresentacao_inception_v3_e3.md) |
 
-Na época 60, a acurácia média dos seis cenários passou de **93,13% na E2 para 96,69% na E3**. O F1 macro passou de **93,32% para 96,43%**. Essa comparação usa as estatísticas originais de BatchNorm. O notebook da E3 abre em modo de consulta e apresenta os resultados já versionados, sem precisar de GPU ou Google Drive. [Notebook da E3](treinamento_inception_v3_transfer_learning_colab.ipynb) · [Artefatos científicos](results/inception_v3/transfer_learning/README.md)
+Na época 60, a acurácia média dos seis cenários passou de **93,13% na E2 para 96,69% na E3**. O F1 macro passou de **93,32% para 96,43%**. Essa comparação usa as estatísticas originais de BatchNorm. O notebook da E3 abre em modo de consulta e apresenta os resultados já versionados, sem precisar de GPU ou Google Drive. [Notebook da E3](notebooks/treinamento_inception_v3_transfer_learning_colab.ipynb) · [Artefatos científicos](results/inception_v3/transfer_learning/README.md)
 
 ## Trabalhos Futuros e Melhorias
 

@@ -62,4 +62,4 @@ Valores em porcentagem. Precisão, recall e F1 são médias macro.
 
 A recalibração foi uma análise exploratória após a avaliação inicial no teste. O ganho de 33,31 pontos percentuais usa as acurácias do diagnóstico. A tabela mostra 33,30 pontos percentuais, calculados no CSV comparativo a partir da acurácia original já arredondada.
 
-A E1 manteve uma imagem binariamente duplicada nas partições de treino e teste. A E2 excluiu a cópia do treino e acrescentou validação. O fatorial da E1 é descritivo, com uma execução por condição. [Relatório técnico da E1](descobertas_inception_v3_artigo.md) · [Diagnóstico da BatchNorm](../results/inception_v3/30_epochs/metrics/inception_v3_batchnorm_diagnostic.csv)
+A E1 manteve uma imagem binariamente duplicada nas partições de treino e teste. A E2 excluiu a cópia do treino e acrescentou validação. O fatorial da E1 é descritivo, com uma execução por condição. [Relatório técnico da E1](descobertas_inception_v3_artigo.md) · [Diagnóstico da BatchNorm](../../results/inception_v3/30_epochs/metrics/inception_v3_batchnorm_diagnostic.csv)
